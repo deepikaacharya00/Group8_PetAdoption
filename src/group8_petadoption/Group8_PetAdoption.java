@@ -4,17 +4,17 @@
  */
 package group8_petadoption;
 
+import controller.SignupController;
+import view.Signup;
+
 /**
  *
  * @author dell
  */
 public class Group8_PetAdoption {
-
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        // TODO code application logic here
+        Signup signupForm = new Signup();
+        SignupController controller = new SignupController(signupForm);
+        controller.open();
     }
-    
 }
