@@ -4,12 +4,29 @@
  */
 package view;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+
 /**
  *
  * @author dell
  */
 public class Rolebasedd extends javax.swing.JFrame {
-    
+    private final JTextField fullnameField = new JTextField();
+    private final JTextField emailField = new JTextField();
+    private final JPasswordField passwordField = new JPasswordField();
+    private final JPasswordField confirmPasswordField = new JPasswordField();
+    private final JButton createAccountButton = new JButton("Create Account");
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Rolebasedd.class.getName());
 
     /**
@@ -17,6 +34,68 @@ public class Rolebasedd extends javax.swing.JFrame {
      */
     public Rolebasedd() {
         initComponents();
+        configureInputPanel(jPanel2, jLabel1, fullnameField, "Full name");
+        configureInputPanel(jPanel5, jLabel5, emailField, "Email address");
+        configureInputPanel(jPanel4, jLabel4, passwordField, "Password");
+        configureInputPanel(jPanel3, jLabel2, confirmPasswordField, "Confirm password");
+
+        jPanel1.removeAll();
+        jPanel1.setLayout(new BoxLayout(jPanel1, BoxLayout.Y_AXIS));
+        jPanel1.add(jPanel2);
+        jPanel1.add(jPanel5);
+        jPanel1.add(jPanel4);
+        jPanel1.add(jPanel3);
+        createAccountButton.setBackground(new Color(24, 94, 69));
+        createAccountButton.setForeground(Color.WHITE);
+        createAccountButton.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
+        createAccountButton.setAlignmentX(CENTER_ALIGNMENT);
+        createAccountButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
+        jPanel1.add(createAccountButton);
+
+        jLabel7.setText("<html><b><font color='#185E45' size='5'>Join PawConnect</font></b><br><font color='#567463'>A loving home starts with you.<br>Create an account to meet pets and find their forever home.</font><br><br><a>Already registered? Log in</a></html>");
+        jLabel7.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        setLocationRelativeTo(null);
+        pack();
+    }
+
+    private void configureInputPanel(javax.swing.JPanel panel, javax.swing.JLabel label,
+                                     javax.swing.JComponent input, String caption) {
+        label.setText(caption);
+        panel.remove(label);
+        panel.setLayout(new BorderLayout(0, 5));
+        panel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createEtchedBorder(), BorderFactory.createEmptyBorder(7, 10, 7, 10)));
+        panel.setBackground(Color.WHITE);
+        input.setPreferredSize(new Dimension(280, 30));
+        panel.add(label, BorderLayout.NORTH);
+        panel.add(input, BorderLayout.CENTER);
+        panel.setPreferredSize(new Dimension(330, 68));
+        panel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 68));
+    }
+
+    public JTextField getFullnameField() { return fullnameField; }
+    public JTextField getEmailField() { return emailField; }
+    public JPasswordField getPasswordField() { return passwordField; }
+    public JPasswordField getConfirmPasswordField() { return confirmPasswordField; }
+
+    public void addCreateAccountListener(ActionListener listener) {
+        createAccountButton.addActionListener(listener);
+    }
+
+    public void addLoginListener(ActionListener listener) {
+        jLabel7.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent event) {
+                listener.actionPerformed(new ActionEvent(Rolebasedd.this, ActionEvent.ACTION_PERFORMED, "login"));
+            }
+        });
+    }
+
+    public void clearFields() {
+        fullnameField.setText("");
+        emailField.setText("");
+        passwordField.setText("");
+        confirmPasswordField.setText("");
     }
 
     /**
@@ -101,7 +180,7 @@ public class Rolebasedd extends javax.swing.JFrame {
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
+                .addGap(25, 25, 25)
                 .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -212,7 +291,7 @@ public class Rolebasedd extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Rolebasedd().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new controller.SignupController(new Rolebasedd()).open());
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
