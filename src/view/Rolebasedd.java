@@ -39,15 +39,29 @@ public class Rolebasedd extends javax.swing.JFrame {
         jPanel5 = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
+<<<<<<< HEAD
+=======
+        jLabel7 = new javax.swing.JLabel();
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
 
         jLabel3.setText("jLabel3");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+<<<<<<< HEAD
+=======
+        setBackground(new java.awt.Color(239, 248, 239));
+
+        jPanel1.setBackground(new java.awt.Color(239, 248, 239));
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
+<<<<<<< HEAD
         jLabel1.setText("Fullname");
+=======
+        jLabel1.setText("Enter your full name");
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -68,7 +82,11 @@ public class Rolebasedd extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
+<<<<<<< HEAD
         jLabel2.setText("Confirm password");
+=======
+        jLabel2.setText("Re-enter your password");
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -90,7 +108,11 @@ public class Rolebasedd extends javax.swing.JFrame {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
+<<<<<<< HEAD
         jLabel4.setText("Password");
+=======
+        jLabel4.setText("Create a password");
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -109,7 +131,11 @@ public class Rolebasedd extends javax.swing.JFrame {
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
         jPanel5.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
+<<<<<<< HEAD
         jLabel5.setText("Email");
+=======
+        jLabel5.setText("you@gmail.com");
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -125,7 +151,11 @@ public class Rolebasedd extends javax.swing.JFrame {
             .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
         );
 
+<<<<<<< HEAD
         jLabel6.setText("Create Account");
+=======
+        jLabel6.setText("<html><b><font color='#185E45' size='4'>Create Account</font></b></html>");
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -141,7 +171,11 @@ public class Rolebasedd extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(78, Short.MAX_VALUE)
+<<<<<<< HEAD
                 .addComponent(jLabel6)
+=======
+                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
                 .addGap(95, 95, 95))
         );
         jPanel1Layout.setVerticalGroup(
@@ -155,24 +189,48 @@ public class Rolebasedd extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(30, 30, 30)
+<<<<<<< HEAD
                 .addComponent(jLabel6)
                 .addContainerGap(67, Short.MAX_VALUE))
         );
 
+=======
+                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(67, Short.MAX_VALUE))
+        );
+
+        jLabel7.setText("<html><b><font color='#185E45' size='5'>Join PawConnect</font></b><br><font color='#567463'>A loving home starts with you.<br>Create an account to meet pets and find their forever home.</font></html>");
+
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+<<<<<<< HEAD
                 .addContainerGap(301, Short.MAX_VALUE)
+=======
+                .addGap(30, 30, 30)
+                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(19, 19, 19))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+<<<<<<< HEAD
                 .addContainerGap(16, Short.MAX_VALUE)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+=======
+                .addContainerGap(12, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(52, 52, 52)
+                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
         );
 
         pack();
@@ -210,6 +268,10 @@ public class Rolebasedd extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+<<<<<<< HEAD
+=======
+    private javax.swing.JLabel jLabel7;
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;

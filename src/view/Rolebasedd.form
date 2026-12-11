@@ -10,6 +10,12 @@
   </NonVisualComponents>
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="3"/>
+<<<<<<< HEAD
+=======
+    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+      <Color blue="ef" green="f8" red="ef" type="rgb"/>
+    </Property>
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
   </Properties>
   <SyntheticProperties>
     <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
@@ -31,7 +37,13 @@
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" alignment="1" attributes="0">
+<<<<<<< HEAD
               <EmptySpace pref="301" max="32767" attributes="0"/>
+=======
+              <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
+              <Component id="jLabel7" min="-2" max="-2" attributes="0"/>
+              <EmptySpace max="32767" attributes="0"/>
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
               <Component id="jPanel1" min="-2" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
           </Group>
@@ -40,14 +52,33 @@
     <DimensionLayout dim="1">
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" alignment="0" attributes="0">
+<<<<<<< HEAD
               <EmptySpace pref="16" max="32767" attributes="0"/>
               <Component id="jPanel1" min="-2" max="-2" attributes="0"/>
           </Group>
+=======
+              <EmptySpace pref="12" max="32767" attributes="0"/>
+              <Component id="jPanel1" min="-2" max="-2" attributes="0"/>
+          </Group>
+          <Group type="102" alignment="0" attributes="0">
+              <EmptySpace min="-2" pref="52" max="-2" attributes="0"/>
+              <Component id="jLabel7" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+          </Group>
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
       </Group>
     </DimensionLayout>
   </Layout>
   <SubComponents>
     <Container class="javax.swing.JPanel" name="jPanel1">
+<<<<<<< HEAD
+=======
+      <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ef" green="f8" red="ef" type="rgb"/>
+        </Property>
+      </Properties>
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
 
       <Layout>
         <DimensionLayout dim="0">
@@ -121,7 +152,11 @@
           <SubComponents>
             <Component class="javax.swing.JLabel" name="jLabel1">
               <Properties>
+<<<<<<< HEAD
                 <Property name="text" type="java.lang.String" value="Fullname"/>
+=======
+                <Property name="text" type="java.lang.String" value="Enter your full name"/>
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
               </Properties>
             </Component>
           </SubComponents>
@@ -161,7 +196,11 @@
           <SubComponents>
             <Component class="javax.swing.JLabel" name="jLabel2">
               <Properties>
+<<<<<<< HEAD
                 <Property name="text" type="java.lang.String" value="Confirm password"/>
+=======
+                <Property name="text" type="java.lang.String" value="Re-enter your password"/>
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
               </Properties>
             </Component>
           </SubComponents>
@@ -197,7 +236,11 @@
           <SubComponents>
             <Component class="javax.swing.JLabel" name="jLabel4">
               <Properties>
+<<<<<<< HEAD
                 <Property name="text" type="java.lang.String" value="Password"/>
+=======
+                <Property name="text" type="java.lang.String" value="Create a password"/>
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
               </Properties>
             </Component>
           </SubComponents>
@@ -233,17 +276,33 @@
           <SubComponents>
             <Component class="javax.swing.JLabel" name="jLabel5">
               <Properties>
+<<<<<<< HEAD
                 <Property name="text" type="java.lang.String" value="Email"/>
+=======
+                <Property name="text" type="java.lang.String" value="you@gmail.com"/>
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
               </Properties>
             </Component>
           </SubComponents>
         </Container>
         <Component class="javax.swing.JLabel" name="jLabel6">
           <Properties>
+<<<<<<< HEAD
             <Property name="text" type="java.lang.String" value="Create Account"/>
+=======
+            <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;&lt;font color=&apos;#185E45&apos; size=&apos;4&apos;&gt;Create Account&lt;/font&gt;&lt;/b&gt;&lt;/html&gt;"/>
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
           </Properties>
         </Component>
       </SubComponents>
     </Container>
+<<<<<<< HEAD
+=======
+    <Component class="javax.swing.JLabel" name="jLabel7">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;b&gt;&lt;font color=&apos;#185E45&apos; size=&apos;5&apos;&gt;Join PawConnect&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&apos;#567463&apos;&gt;A loving home starts with you.&lt;br&gt;Create an account to meet pets and find their forever home.&lt;/font&gt;&lt;/html&gt;"/>
+      </Properties>
+    </Component>
+>>>>>>> f630c8a665bf0221acbab951a45f8065f8584c57
   </SubComponents>
 </Form>
