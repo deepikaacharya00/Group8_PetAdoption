@@ -5,13 +5,19 @@ import javax.swing.SwingUtilities;
 public class Group8_PetAdoption {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            view.LostPetReport reportView = new view.LostPetReport();
-            new controller.LostPetReportController(reportView);
+            view.LostPetReport lostReportView = new view.LostPetReport();
+            view.FoundPetReport foundReportView = new view.FoundPetReport();
+            new controller.LostPetReportController(lostReportView);
+            new controller.FoundPetReport(foundReportView);
 
-            javax.swing.JFrame frame = new javax.swing.JFrame("PawConnect - Lost Pet Report");
+            javax.swing.JTabbedPane reportTabs = new javax.swing.JTabbedPane();
+            reportTabs.addTab("Lost Pet Report", lostReportView);
+            reportTabs.addTab("Found Pet Report", foundReportView);
+
+            javax.swing.JFrame frame = new javax.swing.JFrame("PawConnect - Pet Reports");
             frame.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
-            frame.setContentPane(reportView);
-            frame.setSize(760, 760);
+            frame.setContentPane(reportTabs);
+            frame.setSize(800, 780);
             frame.setLocationRelativeTo(null);
             frame.setVisible(true);
         });
