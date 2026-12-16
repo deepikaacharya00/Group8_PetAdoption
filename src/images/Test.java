@@ -9,5 +9,5 @@ package images;
  * @author dell
  */
 public class Test {
-    
+
 }

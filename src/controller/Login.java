@@ -6,9 +6,11 @@ import java.awt.event.ActionListener;
 import java.sql.SQLException;
 import java.util.Arrays;
 import javax.swing.JOptionPane;
-import view.Signup;
+import view.PetPhotograph;
+import view.SignupController;
 
-public class Login {
+/** Handles the Login form without changing its designed layout. */
+public final class Login {
     private final UserDao userDao = new UserDao();
     private final view.Login userView;
 
@@ -16,19 +18,27 @@ public class Login {
         this.userView = userView;
         userView.addLoginListener(new LoginListener());
         userView.addSignupListener(event -> openSignup());
+        userView.addResetPasswordListener(event -> openResetPassword());
     }
 
     public void open() {
+        userView.setLocationRelativeTo(null);
         userView.setVisible(true);
     }
 
-    public void close() {
-        userView.dispose();
+    public static void main(String[] args) {
+        java.awt.EventQueue.invokeLater(() -> new Login(new view.Login()).open());
     }
 
     private void openSignup() {
-        Signup signupView = new Signup();
-        new SignupController(signupView).open();
+        SignupController signupView = new SignupController();
+        new controller.SignupController(signupView).open();
+        userView.dispose();
+    }
+
+    private void openResetPassword() {
+        view.ResetPassword resetView = new view.ResetPassword();
+        new controller.ResetPassword(resetView).open();
         userView.dispose();
     }
 
@@ -42,14 +52,24 @@ public class Login {
                     JOptionPane.showMessageDialog(userView, "Enter your email and password.");
                     return;
                 }
-                if (userDao.login(email, password)) {
-                    JOptionPane.showMessageDialog(userView, "Login successful!", "Welcome", JOptionPane.INFORMATION_MESSAGE);
-                    userView.clearFields();
-                } else {
-                    JOptionPane.showMessageDialog(userView, "Email or password is incorrect.", "Login failed", JOptionPane.WARNING_MESSAGE);
+                if (!email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+                    JOptionPane.showMessageDialog(userView, "Enter a valid email address.");
+                    return;
                 }
+                if (!userDao.login(email, password)) {
+                    JOptionPane.showMessageDialog(userView,
+                            "Email or password is incorrect.", "Login failed",
+                            JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+
+                PetPhotograph petView = new PetPhotograph();
+                new controller.PetPhotograph(petView, email).open();
+                userView.dispose();
             } catch (SQLException ex) {
-                JOptionPane.showMessageDialog(userView, "Could not log in: " + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(userView,
+                        "Could not log in. Check MySQL and the PawConnect database.",
+                        "Database error", JOptionPane.ERROR_MESSAGE);
             } finally {
                 Arrays.fill(password, '\0');
             }

@@ -3,6 +3,7 @@ package model;
 import java.time.LocalDate;
 
 public final class LostPetReportData {
+
     private final String petName;
     private final String species;
     private final String breed;
@@ -30,14 +31,43 @@ public final class LostPetReportData {
         this.description = description;
     }
 
-    public String getPetName() { return petName; }
-    public String getSpecies() { return species; }
-    public String getBreed() { return breed; }
-    public String getColor() { return color; }
-    public String getLastSeenLocation() { return lastSeenLocation; }
-    public LocalDate getLastSeenDate() { return lastSeenDate; }
-    public String getReporterName() { return reporterName; }
-    public String getReporterPhone() { return reporterPhone; }
-    public String getReporterEmail() { return reporterEmail; }
-    public String getDescription() { return description; }
+    public String getPetName() {
+        return petName;
+    }
+
+    public String getSpecies() {
+        return species;
+    }
+
+    public String getBreed() {
+        return breed;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public String getLastSeenLocation() {
+        return lastSeenLocation;
+    }
+
+    public LocalDate getLastSeenDate() {
+        return lastSeenDate;
+    }
+
+    public String getReporterName() {
+        return reporterName;
+    }
+
+    public String getReporterPhone() {
+        return reporterPhone;
+    }
+
+    public String getReporterEmail() {
+        return reporterEmail;
+    }
+
+    public String getDescription() {
+        return description;
+    }
 }

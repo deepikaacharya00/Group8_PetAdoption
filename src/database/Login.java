@@ -11,8 +11,8 @@ import java.sql.DriverManager;
  *
  * @author dell
  */
-
 public class Login implements DatabaseConnection {
+
     public Connection openConnection() {
         try {
             String password = System.getenv("PAWCONNECT_DB_PASSWORD");

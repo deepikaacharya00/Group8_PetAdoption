@@ -8,6 +8,7 @@ import java.sql.SQLException;
 import model.LostPetReportData;
 
 public class LostPetReportDao {
+
     private final MySqlConnection mysql = new MySqlConnection();
 
     public boolean save(LostPetReportData report) throws SQLException {

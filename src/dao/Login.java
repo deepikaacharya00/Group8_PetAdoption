@@ -19,14 +19,16 @@ import model.UserData;
  *
  * @author dell
  */
-
 public class Login {
+
     MySqlConnection mysql = new MySqlConnection();
 
     public boolean checkUser(UserData user) throws SQLException {
         String sql = "SELECT 1 FROM users WHERE password = ? OR email = ? LIMIT 1";
         try (Connection conn = mysql.openConnection()) {
-            if (conn == null) throw new SQLException("Could not connect to MySQL.");
+            if (conn == null) {
+                throw new SQLException("Could not connect to MySQL.");
+            }
             conn.setCatalog("pawconnect");
             try (java.sql.PreparedStatement pstm = conn.prepareStatement(sql)) {
                 pstm.setString(1, user.getPassword());
@@ -41,7 +43,9 @@ public class Login {
     public boolean signup(UserData user) throws SQLException {
         String sql = "INSERT INTO users (email, password_hash) VALUES (?, ?, ?, ?)";
         try (Connection conn = mysql.openConnection()) {
-            if (conn == null) throw new SQLException("Could not connect to MySQL.");
+            if (conn == null) {
+                throw new SQLException("Could not connect to MySQL.");
+            }
             conn.setCatalog("pawconnect");
             try (java.sql.PreparedStatement pstm = conn.prepareStatement(sql)) {
                 pstm.setString(3, user.getEmail());

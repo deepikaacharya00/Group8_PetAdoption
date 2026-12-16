@@ -11,6 +11,7 @@ import model.LostPetReportData;
 import view.LostPetReport;
 
 public class LostPetReportController {
+
     private final LostPetReport reportView;
     private final LostPetReportDao reportDao = new LostPetReportDao();
 

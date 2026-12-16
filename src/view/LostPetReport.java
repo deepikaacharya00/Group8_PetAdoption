@@ -33,6 +33,19 @@ public class LostPetReport extends javax.swing.JPanel {
         installInputs();
     }
 
+    public static void main(String[] args) {
+        java.awt.EventQueue.invokeLater(() -> {
+            LostPetReport report = new LostPetReport();
+            new controller.LostPetReportController(report);
+            javax.swing.JFrame frame = new javax.swing.JFrame("PawConnect - Lost Pet Report");
+            frame.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+            frame.setContentPane(report);
+            frame.pack();
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(true);
+        });
+    }
+
     // Put editable controls inside the existing rows to keep the NetBeans layout intact.
     private void installInputs() {
         putInput(jPanel3, jLabel1, petNameInput);
@@ -69,23 +82,54 @@ public class LostPetReport extends javax.swing.JPanel {
         row.add(input, java.awt.BorderLayout.CENTER);
     }
 
-    public String getPetName() { return petNameInput.getText(); }
-    public String getSpecies() { return String.valueOf(speciesInput.getSelectedItem()); }
-    public String getBreed() { return breedInput.getText(); }
-    public String getColorAndMarks() { return colorInput.getText(); }
-    public String getLastSeenLocation() { return locationInput.getText(); }
-    public String getLastSeenDate() { return dateInput.getText(); }
-    public String getReporterName() { return reporterNameInput.getText(); }
-    public String getReporterPhone() { return phoneInput.getText(); }
-    public String getReporterEmail() { return emailInput.getText(); }
-    public String getDescription() { return descriptionInput.getText(); }
+    public String getPetName() {
+        return petNameInput.getText();
+    }
+
+    public String getSpecies() {
+        return String.valueOf(speciesInput.getSelectedItem());
+    }
+
+    public String getBreed() {
+        return breedInput.getText();
+    }
+
+    public String getColorAndMarks() {
+        return colorInput.getText();
+    }
+
+    public String getLastSeenLocation() {
+        return locationInput.getText();
+    }
+
+    public String getLastSeenDate() {
+        return dateInput.getText();
+    }
+
+    public String getReporterName() {
+        return reporterNameInput.getText();
+    }
+
+    public String getReporterPhone() {
+        return phoneInput.getText();
+    }
+
+    public String getReporterEmail() {
+        return emailInput.getText();
+    }
+
+    public String getDescription() {
+        return descriptionInput.getText();
+    }
 
     public void addSubmitListener(java.awt.event.ActionListener listener) {
         submitButton.addActionListener(listener);
     }
+
     public void addClearListener(java.awt.event.ActionListener listener) {
         clearButton.addActionListener(listener);
     }
+
     public void addCancelListener(java.awt.event.ActionListener listener) {
         cancelButton.addActionListener(listener);
     }
@@ -350,8 +394,7 @@ public class LostPetReport extends javax.swing.JPanel {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, 596, Short.MAX_VALUE)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 596, Short.MAX_VALUE)
                     .addComponent(jPanel9, javax.swing.GroupLayout.DEFAULT_SIZE, 596, Short.MAX_VALUE)
                     .addComponent(jPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, 596, Short.MAX_VALUE)
                     .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, 596, Short.MAX_VALUE)
@@ -359,7 +402,8 @@ public class LostPetReport extends javax.swing.JPanel {
                     .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, 596, Short.MAX_VALUE)
                     .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, 596, Short.MAX_VALUE)
                     .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel11, javax.swing.GroupLayout.DEFAULT_SIZE, 596, Short.MAX_VALUE))
+                    .addComponent(jPanel11, javax.swing.GroupLayout.DEFAULT_SIZE, 596, Short.MAX_VALUE)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, 596, Short.MAX_VALUE))
                 .addContainerGap(50, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -401,7 +445,6 @@ public class LostPetReport extends javax.swing.JPanel {
                 .addGap(0, 0, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;

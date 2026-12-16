@@ -1,44 +1,51 @@
 package model;
 
 public class UserData {
+    private int id;
     private String username;
-    private String fullname;
+    private String fullName;
     private String email;
     private String password;
 
-    public UserData() {
-    }
-
-    public UserData(String username, String fullname, String email, String password) {
+    public UserData(String username, String fullName, String email, String password) {
         this.username = username;
-        this.fullname = fullname;
+        this.fullName = fullName;
         this.email = email;
         this.password = password;
     }
 
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getUsername() {
+        return username;
+    }
     public void setUsername(String username) {
         this.username = username;
     }
-    public String getUsername() {
-        return username; 
+
+    public String getFullName() {
+        return fullName; 
     }
-    public void setFullname(String fullname) {
-        this.fullname = fullname;
+    public void setFullName(String fullName) {
+        this.fullName = fullName; 
     }
-    public String getFullname() { 
-        return fullname;
-    }
-    public void setEmail(String email) {
-        this.email = email;
-    }
+
     public String getEmail() {
         return email; 
     }
-    public void setPassword (String password) {
-        this.password = password;
+    public void setEmail(String email) { 
+        this.email = email;
     }
-    public String getPassword() {
+
+    public String getPassword() { 
         return password; 
     }
+    public void setPassword(String password) {
+        this.password = password; 
+    }
 }
-    
