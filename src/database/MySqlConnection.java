@@ -8,6 +8,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 
 public class MySqlConnection implements DatabaseConnection {
+
     private static volatile String sessionPassword;
 
     @Override
