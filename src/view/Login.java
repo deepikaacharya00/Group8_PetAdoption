@@ -100,6 +100,7 @@ public class Login extends javax.swing.JFrame {
 
         txtEmail2.setBackground(new java.awt.Color(118, 146, 126));
         txtEmail2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtEmail2.setText("werrwerwr");
         txtEmail2.addActionListener(this::txtEmail2ActionPerformed);
 
         jLabel10.setFont(new java.awt.Font("Serif", 0, 14)); // NOI18N
