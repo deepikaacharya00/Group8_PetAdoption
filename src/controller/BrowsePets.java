@@ -22,7 +22,7 @@ public class BrowsePets {
     }
 
     private void openPetDetail() {
-        view.PetPhotograph petView = new view.PetPhotograph();
+        view.PetPhotographManagement petView = new view.PetPhotographManagement();
         new controller.PetPhotograph(petView, "demo@pawconnect.local").open();
         browseView.dispose();
     }

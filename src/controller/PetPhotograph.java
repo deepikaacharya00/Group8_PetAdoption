@@ -1,61 +1,31 @@
 package controller;
 
-import java.awt.Cursor;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.lang.reflect.Field;
 import java.sql.SQLException;
-import javax.swing.JComponent;
-import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 public final class PetPhotograph {
-    private final view.PetPhotograph petView;
+    private final view.PetPhotographManagement petView;
     private final String accountEmail;
     private final dao.PetPhotograph petDao = new dao.PetPhotograph();
-    private JFrame frame;
 
-    public PetPhotograph(view.PetPhotograph petView, String accountEmail) {
+    public PetPhotograph(view.PetPhotographManagement petView, String accountEmail) {
         this.petView = petView;
         this.accountEmail = accountEmail;
-        bindClick("jLabel15", this::requestShelterContact);
-        bindClick("jLabel21", this::saveFavourite);
+        petView.addSaveFavouriteListener(event -> saveFavourite());
+        petView.addRequestShelterContactListener(event -> requestShelterContact());
+        petView.addApplyToAdoptListener(event -> applyToAdopt());
     }
 
     public void open() {
-        frame = new JFrame("PawConnect - Pet Photograph");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setContentPane(petView);
-        frame.pack();
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
+        petView.setLocationRelativeTo(null);
+        petView.setVisible(true);
     }
 
     /** Opens the pet page directly; account actions still require a live PawConnect database. */
     public static void main(String[] args) {
         java.awt.EventQueue.invokeLater(() ->
-                new PetPhotograph(new view.PetPhotograph(), "demo@pawconnect.local").open());
-    }
-
-    private void bindClick(String fieldName, Runnable action) {
-        try {
-            Field field = petView.getClass().getDeclaredField(fieldName);
-            field.setAccessible(true);
-            Object value = field.get(petView);
-            if (!(value instanceof JComponent)) {
-                throw new IllegalStateException(fieldName + " is not a Swing component.");
-            }
-            JComponent link = (JComponent) value;
-            link.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-            link.addMouseListener(new MouseAdapter() {
-                @Override
-                public void mouseClicked(MouseEvent event) {
-                    action.run();
-                }
-            });
-        } catch (ReflectiveOperationException ex) {
-            throw new IllegalStateException("Could not connect pet-photo control: " + fieldName, ex);
-        }
+                new PetPhotograph(new view.PetPhotographManagement(),
+                        "demo@pawconnect.local").open());
     }
 
     private void saveFavourite() {
@@ -82,6 +52,12 @@ public final class PetPhotograph {
         } catch (SQLException ex) {
             showDatabaseError();
         }
+    }
+
+    private void applyToAdopt() {
+        JOptionPane.showMessageDialog(petView,
+                "The adoption application for Bruno is not connected to a form yet.",
+                "Apply to adopt", JOptionPane.INFORMATION_MESSAGE);
     }
 
     private void showDatabaseError() {

@@ -4,6 +4,26 @@
  */
 package view;
 
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Image;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import javax.swing.BorderFactory;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JTable;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
+import javax.swing.table.AbstractTableModel;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.JTableHeader;
+
 /**
  *
  * @author Kevin
@@ -12,11 +32,22 @@ public class ManageContact extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ManageContact.class.getName());
 
+    private static final Color TABLE_BACKGROUND = new Color(247, 255, 246);
+    private static final Color TABLE_FOREGROUND = new Color(20, 20, 20);
+    private static final Color TABLE_GRID = new Color(120, 132, 122);
+    private static final Color TABLE_SELECTION_BACKGROUND = new Color(204, 233, 211);
+    private static final Font TABLE_FONT = new Font("SansSerif", Font.PLAIN, 20);
+    private static final Font HEADER_FONT = new Font("Serif", Font.PLAIN, 24);
+    private static final int PHOTO_SIZE = 84;
+
+    private final ContactRequestTableModel contactTableModel = new ContactRequestTableModel();
+
     /**
      * Creates new form ManageContact
      */
     public ManageContact() {
         initComponents();
+        configureUi();
     }
 
     /**
@@ -28,30 +59,306 @@ public class ManageContact extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        Notification = new javax.swing.JButton();
+        Found = new javax.swing.JButton();
+        Lost = new javax.swing.JButton();
+        ContactRequests = new javax.swing.JButton();
+        AdoptionApplications = new javax.swing.JButton();
+        DiscoverPets = new javax.swing.JButton();
+        MyProfile = new javax.swing.JButton();
+        Dashboard = new javax.swing.JButton();
+        RecentRecordsTable = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        Notification.setContentAreaFilled(false);
+        Notification.setBorderPainted(false);
+        Notification.setFocusPainted(false);
+        getContentPane().add(Notification, new org.netbeans.lib.awtextra.AbsoluteConstraints(1560, 30, 210, 50));
+
+        Found.setContentAreaFilled(false);
+        Found.setBorderPainted(false);
+        Found.setFocusPainted(false);
+        getContentPane().add(Found, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 670, 150, 40));
+
+        Lost.setContentAreaFilled(false);
+        Lost.setBorderPainted(false);
+        Lost.setFocusPainted(false);
+        getContentPane().add(Lost, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 580, 150, 40));
+
+        ContactRequests.setContentAreaFilled(false);
+        ContactRequests.setBorderPainted(false);
+        ContactRequests.setFocusPainted(false);
+        getContentPane().add(ContactRequests, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 500, 290, 40));
+
+        AdoptionApplications.setContentAreaFilled(false);
+        AdoptionApplications.setBorderPainted(false);
+        AdoptionApplications.setFocusPainted(false);
+        getContentPane().add(AdoptionApplications, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 410, 370, 40));
+
+        DiscoverPets.setContentAreaFilled(false);
+        DiscoverPets.setBorderPainted(false);
+        DiscoverPets.setFocusPainted(false);
+        getContentPane().add(DiscoverPets, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 330, 230, 40));
+
+        MyProfile.setContentAreaFilled(false);
+        MyProfile.setBorderPainted(false);
+        MyProfile.setFocusPainted(false);
+        getContentPane().add(MyProfile, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 760, 170, 40));
+
+        Dashboard.setContentAreaFilled(false);
+        Dashboard.setBorderPainted(false);
+        Dashboard.setFocusPainted(false);
+        getContentPane().add(Dashboard, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 240, 170, 40));
+
+        jTable1.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_ALL_COLUMNS);
+        jTable1.setBackground(new java.awt.Color(247, 255, 246));
+        jTable1.setFillsViewportHeight(true);
+        jTable1.setFont(new java.awt.Font("SansSerif", 0, 20));
+        jTable1.setForeground(new java.awt.Color(20, 20, 20));
+        jTable1.setGridColor(new java.awt.Color(120, 132, 122));
+        jTable1.setRowHeight(100);
+        jTable1.setSelectionBackground(new java.awt.Color(204, 233, 211));
+        jTable1.setSelectionForeground(new java.awt.Color(20, 20, 20));
+        jTable1.setShowGrid(true);
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
+            },
+            new String [] {
+                "Id", "Sender", "Receiver", "Related Pet", "Status", "Action"
+            }
+        ));
+        RecentRecordsTable.setViewportView(jTable1);
+
+        getContentPane().add(RecentRecordsTable, new org.netbeans.lib.awtextra.AbsoluteConstraints(534, 350, 1320, 670));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Manage Contact.png"))); // NOI18N
-        jLabel1.setText("jLabel1");
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jLabel1)
-                .addGap(0, 0, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jLabel1)
-                .addGap(0, 0, Short.MAX_VALUE))
-        );
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         setBounds(0, 0, 1920, 1080);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void configureUi() {
+        JButton[] navigationButtons = {
+            Notification, Found, Lost, ContactRequests, AdoptionApplications,
+            DiscoverPets, MyProfile, Dashboard
+        };
+        for (JButton button : navigationButtons) {
+            button.setContentAreaFilled(false);
+            button.setBorderPainted(false);
+            button.setFocusPainted(false);
+            button.setOpaque(false);
+            button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        }
+        setupContactTable();
+    }
+
+    private void setupContactTable() {
+        jTable1.setAutoCreateColumnsFromModel(true);
+        jTable1.setModel(contactTableModel);
+        jTable1.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+        jTable1.setRowHeight(100);
+        jTable1.setFillsViewportHeight(true);
+        jTable1.setShowGrid(true);
+        jTable1.setGridColor(TABLE_GRID);
+        jTable1.setIntercellSpacing(new Dimension(1, 1));
+        jTable1.setBackground(TABLE_BACKGROUND);
+        jTable1.setForeground(TABLE_FOREGROUND);
+        jTable1.setFont(TABLE_FONT);
+        jTable1.setSelectionBackground(TABLE_SELECTION_BACKGROUND);
+        jTable1.setSelectionForeground(TABLE_FOREGROUND);
+        jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        jTable1.setRowSelectionAllowed(true);
+        jTable1.setColumnSelectionAllowed(false);
+        jTable1.setDefaultRenderer(String.class, new ContactTextRenderer());
+        jTable1.setDefaultRenderer(Icon.class, new PetPhotoRenderer());
+
+        int[] preferredWidths = {90, 180, 190, 250, 250, 300};
+        for (int column = 0; column < preferredWidths.length; column++) {
+            jTable1.getColumnModel().getColumn(column).setPreferredWidth(preferredWidths[column]);
+        }
+
+        JTableHeader header = jTable1.getTableHeader();
+        header.setFont(HEADER_FONT);
+        header.setBackground(TABLE_BACKGROUND);
+        header.setForeground(TABLE_FOREGROUND);
+        header.setPreferredSize(new Dimension(header.getPreferredSize().width, 54));
+        header.setReorderingAllowed(false);
+        header.setResizingAllowed(false);
+        header.setDefaultRenderer(new ContactHeaderRenderer());
+
+        RecentRecordsTable.setBorder(BorderFactory.createLineBorder(new Color(92, 104, 94)));
+        RecentRecordsTable.setBackground(TABLE_BACKGROUND);
+        RecentRecordsTable.getViewport().setBackground(TABLE_BACKGROUND);
+        RecentRecordsTable.getViewport().setOpaque(true);
+        RecentRecordsTable.getVerticalScrollBar().setUnitIncrement(24);
+    }
+
+    /**
+     * Supplies the records shown in the table. Call this from the controller.
+     */
+    public void setContactRequests(List<ContactRequestRow> requests) {
+        contactTableModel.setRows(requests == null
+                ? Collections.<ContactRequestRow>emptyList() : requests);
+    }
+
+    /**
+     * Sample rows for the "Run File" preview only. The controller should replace
+     * these through {@link #setContactRequests(List)}.
+     */
+    private void loadPreviewRows() {
+        Icon photo = loadScaledPhoto("/view/dog.jpeg");
+        List<ContactRequestRow> preview = new ArrayList<>();
+        preview.add(new ContactRequestRow("001", "Prakriti", "Anuska", photo, "Pending"));
+        preview.add(new ContactRequestRow("002", "Aayush", "Sabina", photo, "Pending"));
+        preview.add(new ContactRequestRow("003", "Nischal", "Sohan", photo, "Accepted"));
+        preview.add(new ContactRequestRow("004", "Umesh", "Kritika", photo, "Rejected"));
+        setContactRequests(preview);
+    }
+
+    private Icon loadScaledPhoto(String resourcePath) {
+        java.net.URL resource = getClass().getResource(resourcePath);
+        if (resource == null) {
+            return null;
+        }
+        Image scaled = new ImageIcon(resource).getImage()
+                .getScaledInstance(PHOTO_SIZE, PHOTO_SIZE, Image.SCALE_SMOOTH);
+        return new ImageIcon(scaled);
+    }
+
+    /**
+     * One record for the contact-request table. The action text is derived from
+     * the status so pending and completed requests show the right option.
+     */
+    public static final class ContactRequestRow {
+        private final String id;
+        private final String sender;
+        private final String receiver;
+        private final Icon petPhoto;
+        private final String status;
+
+        public ContactRequestRow(String id, String sender, String receiver,
+                Icon petPhoto, String status) {
+            this.id = id;
+            this.sender = sender;
+            this.receiver = receiver;
+            this.petPhoto = petPhoto;
+            this.status = status;
+        }
+
+        public String getId() { return id; }
+
+        public String getSender() { return sender; }
+
+        public String getReceiver() { return receiver; }
+
+        public Icon getPetPhoto() { return petPhoto; }
+
+        public String getStatus() { return status; }
+
+        public String getAction() {
+            return status != null && "Pending".equalsIgnoreCase(status.trim())
+                    ? "Accept / Reject" : "View";
+        }
+    }
+
+    private static final class ContactRequestTableModel extends AbstractTableModel {
+        private static final String[] COLUMNS = {
+            "Id", "Sender", "Receiver", "Related Pet", "Status", "Action"
+        };
+        private final List<ContactRequestRow> rows = new ArrayList<>();
+
+        void setRows(List<ContactRequestRow> newRows) {
+            rows.clear();
+            rows.addAll(newRows);
+            fireTableDataChanged();
+        }
+
+        @Override
+        public int getRowCount() { return rows.size(); }
+
+        @Override
+        public int getColumnCount() { return COLUMNS.length; }
+
+        @Override
+        public String getColumnName(int column) { return COLUMNS[column]; }
+
+        @Override
+        public Class<?> getColumnClass(int columnIndex) {
+            return columnIndex == 3 ? Icon.class : String.class;
+        }
+
+        @Override
+        public boolean isCellEditable(int rowIndex, int columnIndex) { return false; }
+
+        @Override
+        public Object getValueAt(int rowIndex, int columnIndex) {
+            ContactRequestRow row = rows.get(rowIndex);
+            switch (columnIndex) {
+                case 0: return row.getId();
+                case 1: return row.getSender();
+                case 2: return row.getReceiver();
+                case 3: return row.getPetPhoto();
+                case 4: return row.getStatus();
+                case 5: return row.getAction();
+                default: return null;
+            }
+        }
+    }
+
+    private static final class ContactTextRenderer extends DefaultTableCellRenderer {
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value,
+                boolean isSelected, boolean hasFocus, int row, int column) {
+            super.getTableCellRendererComponent(table, value == null ? "" : value,
+                    isSelected, hasFocus, row, column);
+            setHorizontalAlignment(SwingConstants.CENTER);
+            setFont(TABLE_FONT);
+            setForeground(TABLE_FOREGROUND);
+            setBackground(isSelected ? TABLE_SELECTION_BACKGROUND : TABLE_BACKGROUND);
+            setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
+            return this;
+        }
+    }
+
+    private static final class PetPhotoRenderer extends DefaultTableCellRenderer {
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value,
+                boolean isSelected, boolean hasFocus, int row, int column) {
+            super.getTableCellRendererComponent(table, "", isSelected, hasFocus, row, column);
+            setIcon(value instanceof Icon ? (Icon) value : null);
+            setHorizontalAlignment(SwingConstants.CENTER);
+            setBackground(isSelected ? TABLE_SELECTION_BACKGROUND : TABLE_BACKGROUND);
+            setForeground(TABLE_FOREGROUND);
+            setFont(TABLE_FONT);
+            setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
+            return this;
+        }
+    }
+
+    private static final class ContactHeaderRenderer extends DefaultTableCellRenderer {
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value,
+                boolean isSelected, boolean hasFocus, int row, int column) {
+            super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+            setFont(HEADER_FONT);
+            setHorizontalAlignment(SwingConstants.CENTER);
+            setForeground(TABLE_FOREGROUND);
+            setBackground(TABLE_BACKGROUND);
+            setOpaque(true);
+            setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createMatteBorder(0, 0, 1, 1, TABLE_GRID),
+                    BorderFactory.createEmptyBorder(8, 8, 8, 8)));
+            return this;
+        }
+    }
 
     /**
      * @param args the command line arguments
@@ -75,10 +382,24 @@ public class ManageContact extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ManageContact().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> {
+            ManageContact view = new ManageContact();
+            view.loadPreviewRows();
+            view.setVisible(true);
+        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AdoptionApplications;
+    private javax.swing.JButton ContactRequests;
+    private javax.swing.JButton Dashboard;
+    private javax.swing.JButton DiscoverPets;
+    private javax.swing.JButton Found;
+    private javax.swing.JButton Lost;
+    private javax.swing.JButton MyProfile;
+    private javax.swing.JButton Notification;
+    private javax.swing.JScrollPane RecentRecordsTable;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables
 }

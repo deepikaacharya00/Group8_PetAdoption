@@ -28,19 +28,81 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        Reports = new javax.swing.JButton();
+        LostAndFound = new javax.swing.JButton();
+        Applications = new javax.swing.JButton();
+        UserManagement = new javax.swing.JButton();
+        Notification = new javax.swing.JButton();
+        AddAnimal = new javax.swing.JButton();
+        Dashboarrd = new javax.swing.JButton();
+        Settings = new javax.swing.JButton();
+        Logout = new javax.swing.JButton();
+        AdoptionOverrrviewTable = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(1920, 1080));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Admin Summary Dashboard.png"))); // NOI18N
-        jLabel1.setText("jLabel1");
+        Reports.setContentAreaFilled(false);
+        getContentPane().add(Reports, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 600, 160, 40));
+
+        LostAndFound.setContentAreaFilled(false);
+        getContentPane().add(LostAndFound, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 510, 220, 40));
+
+        Applications.setContentAreaFilled(false);
+        getContentPane().add(Applications, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 430, 220, 40));
+
+        UserManagement.setContentAreaFilled(false);
+        getContentPane().add(UserManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 340, 310, 40));
+
+        Notification.setContentAreaFilled(false);
+        Notification.addActionListener(this::NotificationActionPerformed);
+        getContentPane().add(Notification, new org.netbeans.lib.awtextra.AbsoluteConstraints(1550, 40, 200, 50));
+
+        AddAnimal.setContentAreaFilled(false);
+        getContentPane().add(AddAnimal, new org.netbeans.lib.awtextra.AbsoluteConstraints(1565, 153, 250, 70));
+
+        Dashboarrd.setContentAreaFilled(false);
+        Dashboarrd.addActionListener(this::DashboarrdActionPerformed);
+        getContentPane().add(Dashboarrd, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 260, 170, 40));
+
+        Settings.setContentAreaFilled(false);
+        getContentPane().add(Settings, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 1020, 100, 40));
+
+        Logout.setContentAreaFilled(false);
+        getContentPane().add(Logout, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 1020, 90, 40));
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        AdoptionOverrrviewTable.setViewportView(jTable1);
+
+        getContentPane().add(AdoptionOverrrviewTable, new org.netbeans.lib.awtextra.AbsoluteConstraints(432, 420, 1160, 350));
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Admin  Summary Dashboard.png"))); // NOI18N
         jLabel1.setToolTipText("");
         getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         setBounds(0, 0, 1920, 1080);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void DashboarrdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DashboarrdActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_DashboarrdActionPerformed
+
+    private void NotificationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NotificationActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_NotificationActionPerformed
 
     /**
      * @param args the command line arguments
@@ -68,6 +130,17 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AddAnimal;
+    private javax.swing.JScrollPane AdoptionOverrrviewTable;
+    private javax.swing.JButton Applications;
+    private javax.swing.JButton Dashboarrd;
+    private javax.swing.JButton Logout;
+    private javax.swing.JButton LostAndFound;
+    private javax.swing.JButton Notification;
+    private javax.swing.JButton Reports;
+    private javax.swing.JButton Settings;
+    private javax.swing.JButton UserManagement;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables
 }

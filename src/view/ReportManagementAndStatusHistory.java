@@ -1,20 +1,55 @@
+package view;
+
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.Consumer;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JTable;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
+import javax.swing.table.AbstractTableModel;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.JTableHeader;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package view;
 
 /**
  *
  * @author Kevin
  */
-public class ReportManagementAndStatusHistory extends javax.swing.JPanel {
+public class ReportManagementAndStatusHistory extends javax.swing.JFrame {
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ReportManagementAndStatusHistory.class.getName());
+
+    private static final Color TABLE_BACKGROUND = new Color(240, 248, 240);
+    private static final Color TABLE_FOREGROUND = new Color(20, 20, 20);
+    private static final Color TABLE_GRID = new Color(100, 108, 101);
+    private static final Color TABLE_SELECTION_BACKGROUND = new Color(204, 233, 211);
+    private static final Font TABLE_FONT = new Font("SansSerif", Font.PLAIN, 30);
+    private static final Font TABLE_HEADER_FONT = new Font("SansSerif", Font.PLAIN, 30);
+
+    private final ReportTableModel reportTableModel = new ReportTableModel();
+    private Consumer<ReportRow> reportHistoryHandler;
 
     /**
-     * Creates new form ReportManagemenrAndStatusHistory
+     * Creates new form ReportManagementAndStatusHistory
      */
     public ReportManagementAndStatusHistory() {
         initComponents();
+        configureUi();
     }
 
     /**
@@ -26,311 +61,361 @@ public class ReportManagementAndStatusHistory extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        Logo = new javax.swing.JLabel();
-        Overview = new javax.swing.JLabel();
-        Notifications = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        navReports = new javax.swing.JButton();
+        navLostFound = new javax.swing.JButton();
+        navApplications = new javax.swing.JButton();
+        navAnimalListings = new javax.swing.JButton();
+        notificationButton = new javax.swing.JButton();
+        navDashboard = new javax.swing.JButton();
+        animalListingsTextLabel = new javax.swing.JLabel();
+        reportTableScrollPane = new javax.swing.JScrollPane();
+        reportTable = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        jLabel6 = new javax.swing.JLabel();
-        jCheckBox1 = new javax.swing.JCheckBox();
-        jCheckBox2 = new javax.swing.JCheckBox();
-        jCheckBox3 = new javax.swing.JCheckBox();
-        jCheckBox4 = new javax.swing.JCheckBox();
-        jCheckBox5 = new javax.swing.JCheckBox();
-        jPanel4 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jPanel3 = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jPanel5 = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
 
-        jPanel1.setBackground(new java.awt.Color(240, 248, 240));
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        Logo.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        Logo.setText("PawConnect");
+        navReports.setBorderPainted(false);
+        navReports.setContentAreaFilled(false);
+        navReports.setFocusPainted(false);
+        getContentPane().add(navReports, new org.netbeans.lib.awtextra.AbsoluteConstraints(83, 600, 160, 40));
 
-        Overview.setText("Overview / Dashboard");
+        navLostFound.setBorderPainted(false);
+        navLostFound.setContentAreaFilled(false);
+        navLostFound.setFocusPainted(false);
+        getContentPane().add(navLostFound, new org.netbeans.lib.awtextra.AbsoluteConstraints(83, 510, 240, 50));
 
-        Notifications.setText("Notification");
+        navApplications.setBorderPainted(false);
+        navApplications.setContentAreaFilled(false);
+        navApplications.setFocusPainted(false);
+        getContentPane().add(navApplications, new org.netbeans.lib.awtextra.AbsoluteConstraints(83, 420, 230, 60));
 
-        jTextField1.setText("Search Pets / Applicants");
+        navAnimalListings.setBorderPainted(false);
+        navAnimalListings.setContentAreaFilled(false);
+        navAnimalListings.setFocusPainted(false);
+        getContentPane().add(navAnimalListings, new org.netbeans.lib.awtextra.AbsoluteConstraints(83, 340, 285, 40));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/magnifying-glass.png"))); // NOI18N
+        notificationButton.setBorderPainted(false);
+        notificationButton.setContentAreaFilled(false);
+        notificationButton.setFocusPainted(false);
+        getContentPane().add(notificationButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1560, 40, 210, 40));
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(60, 60, 60)
-                .addComponent(Logo)
-                .addGap(126, 126, 126)
-                .addComponent(Overview)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 186, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(167, 167, 167)
-                .addComponent(Notifications)
-                .addGap(31, 31, 31))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(23, 23, 23)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1)
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(Notifications))
-                            .addComponent(Overview)))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(29, 29, 29)
-                        .addComponent(Logo)))
-                .addContainerGap(37, Short.MAX_VALUE))
-        );
+        navDashboard.setBorderPainted(false);
+        navDashboard.setContentAreaFilled(false);
+        navDashboard.setFocusPainted(false);
+        getContentPane().add(navDashboard, new org.netbeans.lib.awtextra.AbsoluteConstraints(83, 250, 180, 40));
 
-        jPanel2.setBackground(new java.awt.Color(240, 248, 240));
-        jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        animalListingsTextLabel.setBackground(new java.awt.Color(240, 248, 240));
+        animalListingsTextLabel.setFont(new java.awt.Font("Serif", 0, 36)); // NOI18N
+        animalListingsTextLabel.setForeground(new java.awt.Color(20, 20, 20));
+        animalListingsTextLabel.setOpaque(true);
+        animalListingsTextLabel.setText("Animal Listings");
+        getContentPane().add(animalListingsTextLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(83, 340, 285, 40));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel6.setText("Admin Workshop");
-
-        jCheckBox1.setText("Dashboard");
-
-        jCheckBox2.setText("Animal Listing");
-
-        jCheckBox3.setText("Applications");
-
-        jCheckBox4.setText("Lost & Found");
-        jCheckBox4.addActionListener(this::jCheckBox4ActionPerformed);
-
-        jCheckBox5.setText("Reports");
-        jCheckBox5.addActionListener(this::jCheckBox5ActionPerformed);
-
-        jPanel4.setBackground(new java.awt.Color(240, 248, 240));
-        jPanel4.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
-
-        jLabel2.setText("A home changes everything.");
-
-        jLabel3.setText("One small step,");
-
-        jLabel4.setText("A life long friend.");
-
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(jLabel2))
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel3)
-                            .addComponent(jLabel4))
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap())
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel4)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jCheckBox5)
-                    .addComponent(jCheckBox4)
-                    .addComponent(jCheckBox3)
-                    .addComponent(jCheckBox2)
-                    .addComponent(jCheckBox1)
-                    .addComponent(jLabel6))
-                .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addComponent(jLabel6)
-                .addGap(35, 35, 35)
-                .addComponent(jCheckBox1)
-                .addGap(28, 28, 28)
-                .addComponent(jCheckBox2)
-                .addGap(26, 26, 26)
-                .addComponent(jCheckBox3)
-                .addGap(26, 26, 26)
-                .addComponent(jCheckBox4)
-                .addGap(26, 26, 26)
-                .addComponent(jCheckBox5)
-                .addGap(37, 37, 37)
-                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        jPanel3.setBackground(new java.awt.Color(240, 248, 240));
-        jPanel3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        jLabel5.setText("Report Management & Status History");
-
-        jLabel7.setText("View and manage lost/found reports and track their status");
-
-        jPanel5.setBackground(new java.awt.Color(240, 248, 240));
-        jPanel5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        jTable1.setBackground(new java.awt.Color(240, 248, 240));
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        reportTable.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_ALL_COLUMNS);
+        reportTable.setBackground(new java.awt.Color(240, 248, 240));
+        reportTable.setFillsViewportHeight(true);
+        reportTable.setFont(new java.awt.Font("SansSerif", 0, 30)); // NOI18N
+        reportTable.setForeground(new java.awt.Color(20, 20, 20));
+        reportTable.setGridColor(new java.awt.Color(100, 108, 101));
+        reportTable.setRowHeight(88);
+        reportTable.setSelectionBackground(new java.awt.Color(204, 233, 211));
+        reportTable.setSelectionForeground(new java.awt.Color(20, 20, 20));
+        reportTable.setShowGrid(false);
+        reportTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "Reporter ID", "Pet Details", "Report Type", "Reporrted By", "Report Status"
+                "ID", "Pet Detail", "Report Type", "Reported by", "Report Status", "History Status"
             }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false, true
-            };
+        ));
+        reportTableScrollPane.setViewportView(reportTable);
 
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        jScrollPane1.setViewportView(jTable1);
-        if (jTable1.getColumnModel().getColumnCount() > 0) {
-            jTable1.getColumnModel().getColumn(0).setResizable(false);
-            jTable1.getColumnModel().getColumn(1).setResizable(false);
-            jTable1.getColumnModel().getColumn(2).setResizable(false);
-            jTable1.getColumnModel().getColumn(3).setResizable(false);
-            jTable1.getColumnModel().getColumn(4).setResizable(false);
-        }
+        getContentPane().add(reportTableScrollPane, new org.netbeans.lib.awtextra.AbsoluteConstraints(437, 325, 1389, 629));
 
-        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
-        jPanel5.setLayout(jPanel5Layout);
-        jPanel5Layout.setHorizontalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1)
-        );
-        jPanel5Layout.setVerticalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 439, Short.MAX_VALUE)
-        );
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Report Management & Status History.png"))); // NOI18N
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addGap(42, 42, 42)
-                                .addComponent(jLabel5))
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addGap(60, 60, 60)
-                                .addComponent(jLabel7)))
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap())
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(26, 26, 26)
-                .addComponent(jLabel5)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel7)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
-        );
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
+        setBounds(0, 0, 1920, 1080);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jCheckBox5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox5ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCheckBox5ActionPerformed
+    private void configureUi() {
+        JButton[] navigationButtons = {
+            navDashboard, navAnimalListings, navApplications, navLostFound, navReports
+        };
+        for (JButton button : navigationButtons) {
+            button.setBorderPainted(false);
+            button.setContentAreaFilled(false);
+            button.setFocusPainted(false);
+            button.setOpaque(false);
+            button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        }
+        notificationButton.setBorderPainted(false);
+        notificationButton.setContentAreaFilled(false);
+        notificationButton.setFocusPainted(false);
+        notificationButton.setOpaque(false);
+        notificationButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        animalListingsTextLabel.setBackground(TABLE_BACKGROUND);
+        animalListingsTextLabel.setForeground(TABLE_FOREGROUND);
+        setupReportTable();
+    }
 
-    private void jCheckBox4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox4ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCheckBox4ActionPerformed
+    private void setupReportTable() {
+        reportTable.setModel(reportTableModel);
+        reportTable.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+        reportTable.setRowHeight(88);
+        reportTable.setFillsViewportHeight(true);
+        reportTable.setShowGrid(false);
+        reportTable.setIntercellSpacing(new Dimension(0, 0));
+        reportTable.setBackground(TABLE_BACKGROUND);
+        reportTable.setForeground(TABLE_FOREGROUND);
+        reportTable.setFont(TABLE_FONT);
+        reportTable.setSelectionBackground(TABLE_SELECTION_BACKGROUND);
+        reportTable.setSelectionForeground(TABLE_FOREGROUND);
+        reportTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        reportTable.setRowSelectionAllowed(true);
+        reportTable.setColumnSelectionAllowed(false);
+        reportTable.setDefaultRenderer(String.class, new ReportTextRenderer());
 
+        int[] preferredWidths = {89, 303, 185, 303, 215, 294};
+        for (int column = 0; column < preferredWidths.length; column++) {
+            reportTable.getColumnModel().getColumn(column).setPreferredWidth(preferredWidths[column]);
+        }
+
+        JTableHeader header = reportTable.getTableHeader();
+        header.setFont(TABLE_HEADER_FONT);
+        header.setBackground(TABLE_BACKGROUND);
+        header.setForeground(TABLE_FOREGROUND);
+        header.setPreferredSize(new Dimension(header.getPreferredSize().width, 87));
+        header.setReorderingAllowed(false);
+        header.setResizingAllowed(false);
+        header.setDefaultRenderer(new ReportHeaderRenderer());
+
+        reportTableScrollPane.setBorder(BorderFactory.createLineBorder(new Color(45, 50, 45)));
+        reportTableScrollPane.setBackground(TABLE_BACKGROUND);
+        reportTableScrollPane.getViewport().setBackground(TABLE_BACKGROUND);
+        reportTableScrollPane.getViewport().setOpaque(true);
+        reportTableScrollPane.getVerticalScrollBar().setUnitIncrement(24);
+
+        reportTable.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent event) {
+                int viewRow = reportTable.rowAtPoint(event.getPoint());
+                int viewColumn = reportTable.columnAtPoint(event.getPoint());
+                if (viewRow < 0 || viewColumn != ReportTableModel.HISTORY_COLUMN) {
+                    return;
+                }
+                ReportRow row = reportTableModel.getRow(
+                        reportTable.convertRowIndexToModel(viewRow));
+                if (reportHistoryHandler != null) {
+                    reportHistoryHandler.accept(row);
+                }
+            }
+        });
+        reportTable.addMouseMotionListener(new MouseMotionAdapter() {
+            @Override
+            public void mouseMoved(MouseEvent event) {
+                int viewRow = reportTable.rowAtPoint(event.getPoint());
+                int viewColumn = reportTable.columnAtPoint(event.getPoint());
+                reportTable.setCursor(viewRow >= 0
+                        && viewColumn == ReportTableModel.HISTORY_COLUMN
+                        ? Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
+                        : Cursor.getDefaultCursor());
+            }
+        });
+    }
+
+    /**
+     * Supplies the records shown in the table. Call this from the controller.
+     */
+    public void setReportRows(List<ReportRow> rows) {
+        reportTableModel.setRows(rows == null
+                ? Collections.<ReportRow>emptyList() : rows);
+    }
+
+    /**
+     * Registers the action for the "View History" column. The controller can
+     * open the report-history screen from this callback.
+     */
+    public void setReportHistoryHandler(Consumer<ReportRow> handler) {
+        this.reportHistoryHandler = handler;
+    }
+
+    /**
+     * Sample rows for the "Run File" preview only. The controller should replace
+     * these through {@link #setReportRows(List)}.
+     */
+    private void loadPreviewRows() {
+        List<ReportRow> preview = new ArrayList<>();
+        preview.add(new ReportRow("001", "Golden Retriever", "Lost", "Sita Thapa", "Active", "View History"));
+        preview.add(new ReportRow("002", "Poodle", "Found", "Hariram Pathak", "In Review", "View History"));
+        preview.add(new ReportRow("003", "Tabby Cat", "Found", "Rohan Magar", "Resolved", "View History"));
+        preview.add(new ReportRow("004", "Beagle", "Lost", "Anita Gurung", "Active", "View History"));
+        preview.add(new ReportRow("005", "Black Cat", "Lost", "Ramesh Thakuri", "Pending", "View History"));
+        setReportRows(preview);
+    }
+
+    /**
+     * One row for the report-management table.
+     */
+    public static final class ReportRow {
+        private final String id;
+        private final String petDetail;
+        private final String reportType;
+        private final String reportedBy;
+        private final String reportStatus;
+        private final String historyStatus;
+
+        public ReportRow(String id, String petDetail, String reportType,
+                String reportedBy, String reportStatus, String historyStatus) {
+            this.id = id;
+            this.petDetail = petDetail;
+            this.reportType = reportType;
+            this.reportedBy = reportedBy;
+            this.reportStatus = reportStatus;
+            this.historyStatus = historyStatus;
+        }
+
+        public String getId() { return id; }
+
+        public String getPetDetail() { return petDetail; }
+
+        public String getReportType() { return reportType; }
+
+        public String getReportedBy() { return reportedBy; }
+
+        public String getReportStatus() { return reportStatus; }
+
+        public String getHistoryStatus() { return historyStatus; }
+    }
+
+    private static final class ReportTableModel extends AbstractTableModel {
+        private static final int HISTORY_COLUMN = 5;
+        private static final String[] COLUMNS = {
+            "ID", "Pet Detail", "Report Type", "Reported by", "Report Status", "History Status"
+        };
+        private final List<ReportRow> rows = new ArrayList<>();
+
+        void setRows(List<ReportRow> newRows) {
+            rows.clear();
+            rows.addAll(newRows);
+            fireTableDataChanged();
+        }
+
+        ReportRow getRow(int index) {
+            return rows.get(index);
+        }
+
+        @Override
+        public int getRowCount() { return rows.size(); }
+
+        @Override
+        public int getColumnCount() { return COLUMNS.length; }
+
+        @Override
+        public String getColumnName(int column) { return COLUMNS[column]; }
+
+        @Override
+        public Class<?> getColumnClass(int columnIndex) { return String.class; }
+
+        @Override
+        public boolean isCellEditable(int rowIndex, int columnIndex) { return false; }
+
+        @Override
+        public Object getValueAt(int rowIndex, int columnIndex) {
+            ReportRow row = rows.get(rowIndex);
+            switch (columnIndex) {
+                case 0: return row.getId();
+                case 1: return row.getPetDetail();
+                case 2: return row.getReportType();
+                case 3: return row.getReportedBy();
+                case 4: return row.getReportStatus();
+                case 5: return row.getHistoryStatus();
+                default: return null;
+            }
+        }
+    }
+
+    private static final class ReportTextRenderer extends DefaultTableCellRenderer {
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value,
+                boolean isSelected, boolean hasFocus, int row, int column) {
+            super.getTableCellRendererComponent(table, value == null ? "" : value,
+                    isSelected, hasFocus, row, column);
+            setHorizontalAlignment(SwingConstants.LEFT);
+            setFont(TABLE_FONT);
+            setForeground(TABLE_FOREGROUND);
+            setBackground(isSelected ? TABLE_SELECTION_BACKGROUND : TABLE_BACKGROUND);
+            int rightBorder = column == table.getColumnCount() - 1 ? 0 : 1;
+            setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createMatteBorder(0, 0, 0, rightBorder, TABLE_GRID),
+                    BorderFactory.createEmptyBorder(0, 12, 0, 8)));
+            return this;
+        }
+    }
+
+    private static final class ReportHeaderRenderer extends DefaultTableCellRenderer {
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value,
+                boolean isSelected, boolean hasFocus, int row, int column) {
+            super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+            setFont(TABLE_HEADER_FONT);
+            setHorizontalAlignment(SwingConstants.LEFT);
+            setForeground(TABLE_FOREGROUND);
+            setBackground(TABLE_BACKGROUND);
+            setOpaque(true);
+            int rightBorder = column == table.getColumnCount() - 1 ? 0 : 1;
+            setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createMatteBorder(0, 0, 1, rightBorder, TABLE_GRID),
+                    BorderFactory.createEmptyBorder(0, 12, 4, 8)));
+            return this;
+        }
+    }
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> {
+            ReportManagementAndStatusHistory view = new ReportManagementAndStatusHistory();
+            view.loadPreviewRows();
+            view.setVisible(true);
+        });
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel Logo;
-    private javax.swing.JLabel Notifications;
-    private javax.swing.JLabel Overview;
-    private javax.swing.JCheckBox jCheckBox1;
-    private javax.swing.JCheckBox jCheckBox2;
-    private javax.swing.JCheckBox jCheckBox3;
-    private javax.swing.JCheckBox jCheckBox4;
-    private javax.swing.JCheckBox jCheckBox5;
+    private javax.swing.JLabel animalListingsTextLabel;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JButton navAnimalListings;
+    private javax.swing.JButton navApplications;
+    private javax.swing.JButton navDashboard;
+    private javax.swing.JButton navLostFound;
+    private javax.swing.JButton navReports;
+    private javax.swing.JButton notificationButton;
+    private javax.swing.JTable reportTable;
+    private javax.swing.JScrollPane reportTableScrollPane;
     // End of variables declaration//GEN-END:variables
 }

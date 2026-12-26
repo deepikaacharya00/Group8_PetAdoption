@@ -4,6 +4,19 @@
  */
 package view;
 
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
+import java.awt.Insets;
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.function.Consumer;
+import javax.swing.BorderFactory;
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
+import javax.swing.JToggleButton;
+import javax.swing.SwingConstants;
+
 /**
  *
  * @author Kevin
@@ -12,11 +25,24 @@ public class RoleBasedAccess extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RoleBasedAccess.class.getName());
 
+    private static final Color PAGE_BACKGROUND = new Color(247, 255, 246);
+    private static final Color TEXT_COLOR = new Color(20, 20, 20);
+    private static final Color BOX_BORDER = new Color(92, 96, 92);
+    private static final Color SELECTED_BACKGROUND = new Color(214, 238, 220);
+    private static final Color SELECTED_BORDER = new Color(48, 107, 66);
+    private static final Font ROLE_FONT = new Font("Serif", Font.PLAIN, 46);
+
+    private final ButtonGroup roleGroup = new ButtonGroup();
+    private final Map<RoleOption, JToggleButton> roleButtons = new EnumMap<>(RoleOption.class);
+    private RoleOption selectedRole;
+    private Consumer<RoleOption> roleSelectionHandler;
+
     /**
      * Creates new form RoleBasedAccess
      */
     public RoleBasedAccess() {
         initComponents();
+        configureUi();
     }
 
     /**
@@ -28,32 +54,199 @@ public class RoleBasedAccess extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
+        notificationButton = new javax.swing.JButton();
+        navReports = new javax.swing.JButton();
+        navLostFound = new javax.swing.JButton();
+        navApplications = new javax.swing.JButton();
+        navUserManagement = new javax.swing.JButton();
+        navDashboard = new javax.swing.JButton();
+        roleAdminButton = new javax.swing.JToggleButton();
+        roleShelterButton = new javax.swing.JToggleButton();
+        roleAdopterButton = new javax.swing.JToggleButton();
+        rolePetOwnerButton = new javax.swing.JToggleButton();
+        jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Role based access.png"))); // NOI18N
-        jLabel1.setText("jLabel1");
-        jLabel1.setAlignmentY(0.0F);
-        jLabel1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        notificationButton.setBorderPainted(false);
+        notificationButton.setContentAreaFilled(false);
+        notificationButton.setFocusPainted(false);
+        getContentPane().add(notificationButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1510, 30, 230, 50));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jLabel1)
-                .addGap(0, 0, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jLabel1)
-                .addGap(0, 0, Short.MAX_VALUE))
-        );
+        navReports.setBorderPainted(false);
+        navReports.setContentAreaFilled(false);
+        navReports.setFocusPainted(false);
+        getContentPane().add(navReports, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 590, 170, 50));
+
+        navLostFound.setBorderPainted(false);
+        navLostFound.setContentAreaFilled(false);
+        navLostFound.setFocusPainted(false);
+        getContentPane().add(navLostFound, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 500, 220, 50));
+
+        navApplications.setBorderPainted(false);
+        navApplications.setContentAreaFilled(false);
+        navApplications.setFocusPainted(false);
+        getContentPane().add(navApplications, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 420, 210, 50));
+
+        navUserManagement.setBorderPainted(false);
+        navUserManagement.setContentAreaFilled(false);
+        navUserManagement.setFocusPainted(false);
+        getContentPane().add(navUserManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 330, 310, 50));
+
+        navDashboard.setBorderPainted(false);
+        navDashboard.setContentAreaFilled(false);
+        navDashboard.setFocusPainted(false);
+        getContentPane().add(navDashboard, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 250, 170, 50));
+
+        roleAdminButton.setFont(new java.awt.Font("Serif", 0, 46)); // NOI18N
+        roleAdminButton.setText("Admin - Full system access");
+        getContentPane().add(roleAdminButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(538, 347, 1024, 148));
+
+        roleShelterButton.setFont(new java.awt.Font("Serif", 0, 46)); // NOI18N
+        roleShelterButton.setText("Shelter - Manage own pet listing and applications");
+        getContentPane().add(roleShelterButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(538, 528, 1024, 148));
+
+        roleAdopterButton.setFont(new java.awt.Font("Serif", 0, 46)); // NOI18N
+        roleAdopterButton.setText("Adopter - Browse pets and submit applications");
+        getContentPane().add(roleAdopterButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(538, 708, 1024, 148));
+
+        rolePetOwnerButton.setFont(new java.awt.Font("Serif", 0, 46)); // NOI18N
+        rolePetOwnerButton.setText("Pet Owner - Submit lost/found pet reports");
+        getContentPane().add(rolePetOwnerButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(538, 889, 1024, 148));
+
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Roled Based Access.png"))); // NOI18N
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         setBounds(0, 0, 1920, 1080);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void configureUi() {
+        JButton[] invisibleButtons = {
+            notificationButton, navDashboard, navUserManagement,
+            navApplications, navLostFound, navReports
+        };
+        for (JButton button : invisibleButtons) {
+            button.setBorderPainted(false);
+            button.setContentAreaFilled(false);
+            button.setFocusPainted(false);
+            button.setOpaque(false);
+            button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        }
+
+        roleButtons.put(RoleOption.ADMIN, roleAdminButton);
+        roleButtons.put(RoleOption.SHELTER, roleShelterButton);
+        roleButtons.put(RoleOption.ADOPTER, roleAdopterButton);
+        roleButtons.put(RoleOption.PET_OWNER, rolePetOwnerButton);
+
+        for (Map.Entry<RoleOption, JToggleButton> entry : roleButtons.entrySet()) {
+            RoleOption role = entry.getKey();
+            JToggleButton button = entry.getValue();
+            roleGroup.add(button);
+            styleRoleButton(button);
+            button.addActionListener(event -> selectRole(role));
+        }
+        updateRoleStyles();
+    }
+
+    private void styleRoleButton(JToggleButton button) {
+        button.setUI(new javax.swing.plaf.basic.BasicToggleButtonUI());
+        button.setFont(ROLE_FONT);
+        button.setForeground(TEXT_COLOR);
+        button.setBackground(PAGE_BACKGROUND);
+        button.setOpaque(true);
+        button.setContentAreaFilled(true);
+        button.setBorderPainted(true);
+        button.setFocusPainted(false);
+        button.setRolloverEnabled(true);
+        button.setHorizontalAlignment(SwingConstants.LEFT);
+        button.setVerticalAlignment(SwingConstants.TOP);
+        button.setMargin(new Insets(0, 0, 0, 0));
+        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+    }
+
+    private void updateRoleStyles() {
+        for (Map.Entry<RoleOption, JToggleButton> entry : roleButtons.entrySet()) {
+            boolean selected = entry.getKey() == selectedRole;
+            JToggleButton button = entry.getValue();
+            button.setSelected(selected);
+            button.setBackground(selected ? SELECTED_BACKGROUND : PAGE_BACKGROUND);
+            button.setForeground(TEXT_COLOR);
+            button.setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createLineBorder(
+                            selected ? SELECTED_BORDER : BOX_BORDER, selected ? 2 : 1),
+                    BorderFactory.createEmptyBorder(
+                            selected ? 8 : 9, selected ? 30 : 31, 0, 10)));
+        }
+    }
+
+    private void selectRole(RoleOption role) {
+        selectedRole = role;
+        updateRoleStyles();
+        if (roleSelectionHandler != null) {
+            roleSelectionHandler.accept(role);
+        }
+    }
+
+    /**
+     * Returns the access level currently selected by the administrator.
+     */
+    public RoleOption getSelectedRole() {
+        return selectedRole;
+    }
+
+    /**
+     * Selects a role programmatically, for example when loading a user's
+     * current access level.
+     */
+    public void setSelectedRole(RoleOption role) {
+        selectedRole = role;
+        if (role == null) {
+            roleGroup.clearSelection();
+        } else {
+            roleButtons.get(role).setSelected(true);
+        }
+        updateRoleStyles();
+    }
+
+    /**
+     * Called whenever the administrator chooses a different role. The
+     * controller can save the selection to the selected user's account.
+     */
+    public void setRoleSelectionHandler(Consumer<RoleOption> handler) {
+        this.roleSelectionHandler = handler;
+    }
+
+    /**
+     * The four access levels available to users.
+     */
+    public enum RoleOption {
+        ADMIN("Admin", "Full system access"),
+        SHELTER("Shelter", "Manage own pet listing and applications"),
+        ADOPTER("Adopter", "Browse pets and submit applications"),
+        PET_OWNER("Pet Owner", "Submit lost/found pet reports");
+
+        private final String roleName;
+        private final String description;
+
+        RoleOption(String roleName, String description) {
+            this.roleName = roleName;
+            this.description = description;
+        }
+
+        public String getRoleName() {
+            return roleName;
+        }
+
+        public String getDescription() {
+            return description;
+        }
+
+        @Override
+        public String toString() {
+            return roleName + " - " + description;
+        }
+    }
 
     /**
      * @param args the command line arguments
@@ -81,6 +274,16 @@ public class RoleBasedAccess extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JButton navApplications;
+    private javax.swing.JButton navDashboard;
+    private javax.swing.JButton navLostFound;
+    private javax.swing.JButton navReports;
+    private javax.swing.JButton navUserManagement;
+    private javax.swing.JButton notificationButton;
+    private javax.swing.JToggleButton roleAdminButton;
+    private javax.swing.JToggleButton roleAdopterButton;
+    private javax.swing.JToggleButton rolePetOwnerButton;
+    private javax.swing.JToggleButton roleShelterButton;
     // End of variables declaration//GEN-END:variables
 }

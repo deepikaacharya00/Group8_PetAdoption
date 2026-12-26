@@ -4,6 +4,24 @@
  */
 package view;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Insets;
+import java.awt.event.ActionListener;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.plaf.basic.BasicButtonUI;
+import javax.swing.plaf.basic.BasicComboBoxUI;
+
 /**
  *
  * @author Kevin
@@ -12,11 +30,23 @@ public class FoundPetReport extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FoundPetReport.class.getName());
 
+    private static final Color PAGE_BACKGROUND = new Color(240, 248, 240);
+    private static final Color TEXT_COLOR = new Color(20, 20, 20);
+    private static final Color FIELD_BORDER = new Color(95, 100, 95);
+    private static final Color PRIMARY_COLOR = new Color(48, 107, 66);
+    private static final Color PRIMARY_BORDER = new Color(32, 83, 48);
+    private static final Font LABEL_FONT = new Font("Serif", Font.PLAIN, 30);
+    private static final Font INPUT_FONT = new Font("Serif", Font.PLAIN, 30);
+    private static final Font BUTTON_FONT = new Font("SansSerif", Font.BOLD, 21);
+    private static final int FIELD_X = 504;
+    private static final int FIELD_WIDTH = 1076;
+
     /**
      * Creates new form FoundPetReport
      */
     public FoundPetReport() {
         initComponents();
+        configureUi();
     }
 
     /**
@@ -28,31 +58,392 @@ public class FoundPetReport extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        speciesRow = new javax.swing.JPanel();
+        speciesLabel = new javax.swing.JLabel();
+        speciesInput = new javax.swing.JComboBox<>();
+        breedRow = new javax.swing.JPanel();
+        breedLabel = new javax.swing.JLabel();
+        breedInput = new javax.swing.JTextField();
+        colorRow = new javax.swing.JPanel();
+        colorLabel = new javax.swing.JLabel();
+        colorInput = new javax.swing.JTextField();
+        locationRow = new javax.swing.JPanel();
+        locationLabel = new javax.swing.JLabel();
+        locationInput = new javax.swing.JTextField();
+        dateRow = new javax.swing.JPanel();
+        dateLabel = new javax.swing.JLabel();
+        dateInput = new javax.swing.JTextField();
+        finderNameRow = new javax.swing.JPanel();
+        finderNameLabel = new javax.swing.JLabel();
+        finderNameInput = new javax.swing.JTextField();
+        finderPhoneRow = new javax.swing.JPanel();
+        finderPhoneLabel = new javax.swing.JLabel();
+        finderPhoneInput = new javax.swing.JTextField();
+        finderEmailRow = new javax.swing.JPanel();
+        finderEmailLabel = new javax.swing.JLabel();
+        finderEmailInput = new javax.swing.JTextField();
+        descriptionRow = new javax.swing.JPanel();
+        descriptionLabel = new javax.swing.JLabel();
+        descriptionScrollPane = new javax.swing.JScrollPane();
+        descriptionInput = new javax.swing.JTextArea();
+        submitButton = new javax.swing.JButton();
+        clearButton = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(1920, 1080));
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        speciesRow.setBackground(new java.awt.Color(240, 248, 240));
+        speciesRow.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        speciesRow.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        speciesLabel.setFont(new java.awt.Font("Serif", 0, 30)); // NOI18N
+        speciesLabel.setForeground(new java.awt.Color(20, 20, 20));
+        speciesLabel.setText("Species :");
+        speciesRow.add(speciesLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 131, 53));
+
+        speciesRow.add(speciesInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(132, 1, 943, 53));
+
+        getContentPane().add(speciesRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 195, 1076, 55));
+
+        breedRow.setBackground(new java.awt.Color(240, 248, 240));
+        breedRow.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        breedRow.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        breedLabel.setFont(new java.awt.Font("Serif", 0, 30)); // NOI18N
+        breedLabel.setForeground(new java.awt.Color(20, 20, 20));
+        breedLabel.setText("Breed :");
+        breedRow.add(breedLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 113, 53));
+
+        breedRow.add(breedInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(114, 1, 961, 53));
+
+        getContentPane().add(breedRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 289, 1076, 55));
+
+        colorRow.setBackground(new java.awt.Color(240, 248, 240));
+        colorRow.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        colorRow.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        colorLabel.setFont(new java.awt.Font("Serif", 0, 30)); // NOI18N
+        colorLabel.setForeground(new java.awt.Color(20, 20, 20));
+        colorLabel.setText("Color :");
+        colorRow.add(colorLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 109, 53));
+
+        colorRow.add(colorInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 1, 965, 53));
+
+        getContentPane().add(colorRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 381, 1076, 55));
+
+        locationRow.setBackground(new java.awt.Color(240, 248, 240));
+        locationRow.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        locationRow.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        locationLabel.setFont(new java.awt.Font("Serif", 0, 30)); // NOI18N
+        locationLabel.setForeground(new java.awt.Color(20, 20, 20));
+        locationLabel.setText("Found Location :");
+        locationRow.add(locationLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 231, 52));
+
+        locationRow.add(locationInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(232, 1, 843, 52));
+
+        getContentPane().add(locationRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 463, 1076, 54));
+
+        dateRow.setBackground(new java.awt.Color(240, 248, 240));
+        dateRow.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        dateRow.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        dateLabel.setFont(new java.awt.Font("Serif", 0, 30)); // NOI18N
+        dateLabel.setForeground(new java.awt.Color(20, 20, 20));
+        dateLabel.setText("Found Date :");
+        dateRow.add(dateLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 183, 52));
+
+        dateRow.add(dateInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(184, 1, 891, 52));
+
+        getContentPane().add(dateRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 549, 1076, 54));
+
+        finderNameRow.setBackground(new java.awt.Color(240, 248, 240));
+        finderNameRow.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        finderNameRow.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        finderNameLabel.setFont(new java.awt.Font("Serif", 0, 30)); // NOI18N
+        finderNameLabel.setForeground(new java.awt.Color(20, 20, 20));
+        finderNameLabel.setText("Finder Name :");
+        finderNameRow.add(finderNameLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 198, 53));
+
+        finderNameRow.add(finderNameInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(199, 1, 876, 53));
+
+        getContentPane().add(finderNameRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 632, 1076, 55));
+
+        finderPhoneRow.setBackground(new java.awt.Color(240, 248, 240));
+        finderPhoneRow.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        finderPhoneRow.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        finderPhoneLabel.setFont(new java.awt.Font("Serif", 0, 30)); // NOI18N
+        finderPhoneLabel.setForeground(new java.awt.Color(20, 20, 20));
+        finderPhoneLabel.setText("Finder Phone :");
+        finderPhoneRow.add(finderPhoneLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 202, 52));
+
+        finderPhoneRow.add(finderPhoneInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(203, 1, 872, 52));
+
+        getContentPane().add(finderPhoneRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 723, 1076, 54));
+
+        finderEmailRow.setBackground(new java.awt.Color(240, 248, 240));
+        finderEmailRow.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        finderEmailRow.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        finderEmailLabel.setFont(new java.awt.Font("Serif", 0, 30)); // NOI18N
+        finderEmailLabel.setForeground(new java.awt.Color(20, 20, 20));
+        finderEmailLabel.setText("Finder Email :");
+        finderEmailRow.add(finderEmailLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 195, 53));
+
+        finderEmailRow.add(finderEmailInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(196, 1, 879, 53));
+
+        getContentPane().add(finderEmailRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 806, 1076, 55));
+
+        descriptionRow.setBackground(new java.awt.Color(240, 248, 240));
+        descriptionRow.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        descriptionRow.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        descriptionLabel.setFont(new java.awt.Font("Serif", 0, 30)); // NOI18N
+        descriptionLabel.setForeground(new java.awt.Color(20, 20, 20));
+        descriptionLabel.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        descriptionLabel.setText("Description :");
+        descriptionRow.add(descriptionLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 178, 144));
+
+        descriptionScrollPane.setViewportView(descriptionInput);
+        descriptionRow.add(descriptionScrollPane, new org.netbeans.lib.awtextra.AbsoluteConstraints(179, 1, 896, 144));
+
+        getContentPane().add(descriptionRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 893, 1076, 146));
+
+        submitButton.setBackground(new java.awt.Color(48, 107, 66));
+        submitButton.setContentAreaFilled(true);
+        submitButton.setFocusPainted(false);
+        submitButton.setFont(new java.awt.Font("SansSerif", 1, 21)); // NOI18N
+        submitButton.setForeground(new java.awt.Color(255, 255, 255));
+        submitButton.setOpaque(true);
+        submitButton.setText("Submit Report");
+        getContentPane().add(submitButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1628, 195, 246, 58));
+
+        clearButton.setBackground(new java.awt.Color(240, 248, 240));
+        clearButton.setContentAreaFilled(true);
+        clearButton.setFocusPainted(false);
+        clearButton.setFont(new java.awt.Font("SansSerif", 1, 21)); // NOI18N
+        clearButton.setForeground(new java.awt.Color(32, 83, 48));
+        clearButton.setOpaque(true);
+        clearButton.setText("Clear");
+        getContentPane().add(clearButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1628, 269, 246, 54));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Found pet Report.png"))); // NOI18N
         jLabel1.setText("jLabel1");
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jLabel1)
-                .addGap(0, 0, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jLabel1)
-                .addGap(0, 0, Short.MAX_VALUE))
-        );
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         setBounds(0, 0, 1920, 1080);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void configureUi() {
+        styleFieldRow(speciesRow, speciesLabel, false);
+        styleFieldRow(breedRow, breedLabel, false);
+        styleFieldRow(colorRow, colorLabel, false);
+        styleFieldRow(locationRow, locationLabel, false);
+        styleFieldRow(dateRow, dateLabel, false);
+        styleFieldRow(finderNameRow, finderNameLabel, false);
+        styleFieldRow(finderPhoneRow, finderPhoneLabel, false);
+        styleFieldRow(finderEmailRow, finderEmailLabel, false);
+        styleFieldRow(descriptionRow, descriptionLabel, true);
+
+        configureInput(speciesInput);
+        speciesInput.setModel(new javax.swing.DefaultComboBoxModel<>(
+                new String[]{"Dog", "Cat", "Bird", "Other"}));
+        configureInput(breedInput);
+        configureInput(colorInput);
+        configureInput(locationInput);
+        configureInput(dateInput);
+        configureInput(finderNameInput);
+        configureInput(finderPhoneInput);
+        configureInput(finderEmailInput);
+        dateInput.setToolTipText("YYYY-MM-DD");
+
+        descriptionInput.setFont(INPUT_FONT);
+        descriptionInput.setForeground(TEXT_COLOR);
+        descriptionInput.setCaretColor(TEXT_COLOR);
+        descriptionInput.setSelectionColor(new Color(204, 233, 211));
+        descriptionInput.setSelectedTextColor(TEXT_COLOR);
+        descriptionInput.setOpaque(true);
+        descriptionInput.setBackground(PAGE_BACKGROUND);
+        descriptionInput.setBorder(null);
+        descriptionInput.setLineWrap(true);
+        descriptionInput.setWrapStyleWord(true);
+        descriptionInput.setMargin(new Insets(6, 4, 6, 8));
+
+        descriptionScrollPane.setBorder(null);
+        descriptionScrollPane.setOpaque(false);
+        descriptionScrollPane.getViewport().setOpaque(true);
+        descriptionScrollPane.getViewport().setBackground(PAGE_BACKGROUND);
+        descriptionScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+
+        styleSubmitButton();
+        styleClearButton();
+        getRootPane().setDefaultButton(submitButton);
+        getContentPane().revalidate();
+        getContentPane().repaint();
+    }
+
+    private void styleFieldRow(JPanel row, JLabel label, boolean tall) {
+        row.setBackground(PAGE_BACKGROUND);
+        row.setOpaque(true);
+        row.setBorder(BorderFactory.createLineBorder(FIELD_BORDER));
+        label.setFont(LABEL_FONT);
+        label.setForeground(TEXT_COLOR);
+        if (tall) {
+            label.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+            label.setBorder(BorderFactory.createEmptyBorder(16, 16, 0, 10));
+        } else {
+            label.setBorder(BorderFactory.createEmptyBorder(0, 16, 0, 10));
+        }
+    }
+
+    private void configureInput(javax.swing.JComponent input) {
+        if (input instanceof JTextField) {
+            JTextField field = (JTextField) input;
+            field.setFont(INPUT_FONT);
+            field.setForeground(TEXT_COLOR);
+            field.setOpaque(false);
+            field.setBorder(null);
+            field.setBackground(PAGE_BACKGROUND);
+            field.setCaretColor(TEXT_COLOR);
+            field.setSelectionColor(new Color(204, 233, 211));
+            field.setSelectedTextColor(TEXT_COLOR);
+            field.setMargin(new Insets(0, 4, 0, 8));
+        } else if (input instanceof JComboBox) {
+            JComboBox<?> combo = (JComboBox<?>) input;
+            combo.setUI(new FlatComboBoxUI());
+            combo.setFont(INPUT_FONT);
+            combo.setForeground(TEXT_COLOR);
+            combo.setOpaque(false);
+            combo.setBorder(null);
+            combo.setBackground(PAGE_BACKGROUND);
+            combo.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            combo.setMaximumRowCount(4);
+        }
+    }
+
+    private void styleSubmitButton() {
+        submitButton.setUI(new BasicButtonUI());
+        submitButton.setFont(BUTTON_FONT);
+        submitButton.setForeground(Color.WHITE);
+        submitButton.setBackground(PRIMARY_COLOR);
+        submitButton.setOpaque(true);
+        submitButton.setContentAreaFilled(true);
+        submitButton.setFocusPainted(false);
+        submitButton.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(PRIMARY_BORDER),
+                BorderFactory.createEmptyBorder(10, 18, 10, 18)));
+        submitButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+    }
+
+    private void styleClearButton() {
+        clearButton.setUI(new BasicButtonUI());
+        clearButton.setFont(BUTTON_FONT);
+        clearButton.setForeground(PRIMARY_BORDER);
+        clearButton.setBackground(PAGE_BACKGROUND);
+        clearButton.setOpaque(true);
+        clearButton.setContentAreaFilled(true);
+        clearButton.setFocusPainted(false);
+        clearButton.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(PRIMARY_BORDER),
+                BorderFactory.createEmptyBorder(10, 18, 10, 18)));
+        clearButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+    }
+
+    /** Draws the Species dropdown without the default L&F background/border. */
+    private static final class FlatComboBoxUI extends BasicComboBoxUI {
+        @Override
+        public void paintCurrentValueBackground(java.awt.Graphics graphics,
+                java.awt.Rectangle bounds, boolean hasFocus) {
+            // The row's page-coloured panel is already the intended background.
+        }
+
+        @Override
+        protected JButton createArrowButton() {
+            JButton arrow = new JButton() {
+                @Override
+                protected void paintComponent(java.awt.Graphics graphics) {
+                    java.awt.Graphics2D g2 = (java.awt.Graphics2D) graphics.create();
+                    g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,
+                            java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+                    g2.setColor(TEXT_COLOR);
+                    int centerX = getWidth() / 2;
+                    int centerY = getHeight() / 2;
+                    g2.fillPolygon(
+                            new int[]{centerX - 7, centerX + 7, centerX},
+                            new int[]{centerY - 3, centerY - 3, centerY + 4}, 3);
+                    g2.dispose();
+                }
+            };
+            arrow.setOpaque(false);
+            arrow.setContentAreaFilled(false);
+            arrow.setBorder(null);
+            arrow.setFocusable(false);
+            arrow.setPreferredSize(new Dimension(36, 0));
+            return arrow;
+        }
+    }
+
+    public void addSubmitListener(ActionListener listener) {
+        submitButton.addActionListener(listener);
+    }
+
+    public void addClearListener(ActionListener listener) {
+        clearButton.addActionListener(listener);
+    }
+
+    public String getSpecies() {
+        Object selected = speciesInput.getSelectedItem();
+        return selected == null ? "" : selected.toString();
+    }
+
+    public String getBreed() {
+        return breedInput.getText();
+    }
+
+    public String getColor() {
+        return colorInput.getText();
+    }
+
+    public String getFoundLocation() {
+        return locationInput.getText();
+    }
+
+    public String getFoundDate() {
+        return dateInput.getText();
+    }
+
+    public String getFinderName() {
+        return finderNameInput.getText();
+    }
+
+    public String getFinderPhone() {
+        return finderPhoneInput.getText();
+    }
+
+    public String getFinderEmail() {
+        return finderEmailInput.getText();
+    }
+
+    public String getDescription() {
+        return descriptionInput.getText();
+    }
+
+    public void clearFields() {
+        speciesInput.setSelectedIndex(0);
+        breedInput.setText("");
+        colorInput.setText("");
+        locationInput.setText("");
+        dateInput.setText("");
+        finderNameInput.setText("");
+        finderPhoneInput.setText("");
+        finderEmailInput.setText("");
+        descriptionInput.setText("");
+        descriptionInput.setCaretPosition(0);
+    }
 
     /**
      * @param args the command line arguments
@@ -75,11 +466,42 @@ public class FoundPetReport extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FoundPetReport().setVisible(true));
+        /* Create and display the form with its controller attached. */
+        java.awt.EventQueue.invokeLater(() ->
+                new controller.FoundPetReport(new FoundPetReport()).open());
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel speciesRow;
+    private javax.swing.JLabel speciesLabel;
+    private javax.swing.JComboBox<String> speciesInput;
+    private javax.swing.JPanel breedRow;
+    private javax.swing.JLabel breedLabel;
+    private javax.swing.JTextField breedInput;
+    private javax.swing.JPanel colorRow;
+    private javax.swing.JLabel colorLabel;
+    private javax.swing.JTextField colorInput;
+    private javax.swing.JPanel locationRow;
+    private javax.swing.JLabel locationLabel;
+    private javax.swing.JTextField locationInput;
+    private javax.swing.JPanel dateRow;
+    private javax.swing.JLabel dateLabel;
+    private javax.swing.JTextField dateInput;
+    private javax.swing.JPanel finderNameRow;
+    private javax.swing.JLabel finderNameLabel;
+    private javax.swing.JTextField finderNameInput;
+    private javax.swing.JPanel finderPhoneRow;
+    private javax.swing.JLabel finderPhoneLabel;
+    private javax.swing.JTextField finderPhoneInput;
+    private javax.swing.JPanel finderEmailRow;
+    private javax.swing.JLabel finderEmailLabel;
+    private javax.swing.JTextField finderEmailInput;
+    private javax.swing.JPanel descriptionRow;
+    private javax.swing.JLabel descriptionLabel;
+    private javax.swing.JScrollPane descriptionScrollPane;
+    private javax.swing.JTextArea descriptionInput;
+    private javax.swing.JButton submitButton;
+    private javax.swing.JButton clearButton;
     private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
 }
