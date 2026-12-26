@@ -11,9 +11,9 @@ import model.UserData;
 
 public final class SignupController {
     private final UserDao userDao = new UserDao();
-    private final view.SignupController userView;
+    private final view.SignUpView userView;
 
-    public SignupController(view.SignupController userView) {
+    public SignupController(view.SignUpView userView) {
         this.userView = userView;
         userView.addCreateAccountListener(new AddUserListener());
         userView.addLoginListener(event -> openLogin());
@@ -28,7 +28,7 @@ public final class SignupController {
     /** Lets NetBeans run this screen directly with Run File. */
     public static void main(String[] args) {
         java.awt.EventQueue.invokeLater(() -> {
-            view.SignupController signupView = new view.SignupController();
+            view.SignUpView signupView = new view.SignUpView();
             new SignupController(signupView).open();
         });
     }

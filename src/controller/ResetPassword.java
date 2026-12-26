@@ -35,13 +35,13 @@ public final class ResetPassword {
     }
 
     public void open() {
-        frame = new JFrame("PawConnect - Reset Password");
-        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        frame.setContentPane(resetView);
-        frame.pack();
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
-    }
+    frame = new JFrame("PawConnect - Reset Password");
+    frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+    frame.setContentPane(resetView);
+    frame.pack();
+    frame.setLocationRelativeTo(null);
+    frame.setVisible(true);
+}
 
     /** Lets NetBeans run this screen directly with Run File. */
     public static void main(String[] args) {

@@ -7,7 +7,7 @@ import java.sql.SQLException;
 import java.util.Arrays;
 import javax.swing.JOptionPane;
 import view.PetPhotograph;
-import view.SignupController;
+import view.SignUpView;
 
 /** Handles the Login form without changing its designed layout. */
 public final class Login {
@@ -31,7 +31,7 @@ public final class Login {
     }
 
     private void openSignup() {
-        SignupController signupView = new SignupController();
+        SignUpView signupView = new SignUpView();
         new controller.SignupController(signupView).open();
         userView.dispose();
     }
