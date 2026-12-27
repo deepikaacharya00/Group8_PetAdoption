@@ -4,7 +4,28 @@
  */
 package view;
 
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JTable;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
+import javax.swing.table.AbstractTableModel;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.TableColumnModel;
+
 /**
+ * Admin summary dashboard. The exported background supplies the page chrome
+ * and summary cards; the adoption overview is a real, read-only JTable that
+ * can be refreshed by a controller through {@link #setOverviewRows(List)}.
  *
  * @author Kevin
  */
@@ -12,11 +33,23 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdminSummaryDashboard.class.getName());
 
+    private static final Color PAGE_BACKGROUND = new Color(240, 248, 240);
+    private static final Color TABLE_FOREGROUND = new Color(20, 20, 20);
+    private static final Color TABLE_GRID = new Color(120, 132, 122);
+    private static final Color SELECTION_BACKGROUND = new Color(211, 229, 216);
+    private static final Color APPROVED_COLOR = new Color(34, 104, 65);
+    private static final Color REVIEW_COLOR = new Color(137, 88, 36);
+    private static final Font TABLE_FONT = new Font("Serif", Font.PLAIN, 23);
+    private static final Font TABLE_HEADER_FONT = new Font("Serif", Font.BOLD, 22);
+
+    private final OverviewTableModel overviewTableModel = new OverviewTableModel();
+
     /**
      * Creates new form AdminSummaryDashboard
      */
     public AdminSummaryDashboard() {
         initComponents();
+        configureUi();
     }
 
     /**
@@ -45,49 +78,55 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
         setPreferredSize(new java.awt.Dimension(1920, 1080));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        Reports.setBorderPainted(false);
         Reports.setContentAreaFilled(false);
+        Reports.setFocusPainted(false);
         getContentPane().add(Reports, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 600, 160, 40));
 
+        LostAndFound.setBorderPainted(false);
         LostAndFound.setContentAreaFilled(false);
+        LostAndFound.setFocusPainted(false);
         getContentPane().add(LostAndFound, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 510, 220, 40));
 
+        Applications.setBorderPainted(false);
         Applications.setContentAreaFilled(false);
+        Applications.setFocusPainted(false);
         getContentPane().add(Applications, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 430, 220, 40));
 
+        UserManagement.setBorderPainted(false);
         UserManagement.setContentAreaFilled(false);
+        UserManagement.setFocusPainted(false);
         getContentPane().add(UserManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 340, 310, 40));
 
+        Notification.setBorderPainted(false);
         Notification.setContentAreaFilled(false);
-        Notification.addActionListener(this::NotificationActionPerformed);
+        Notification.setFocusPainted(false);
         getContentPane().add(Notification, new org.netbeans.lib.awtextra.AbsoluteConstraints(1550, 40, 200, 50));
 
+        AddAnimal.setBorderPainted(false);
         AddAnimal.setContentAreaFilled(false);
+        AddAnimal.setFocusPainted(false);
         getContentPane().add(AddAnimal, new org.netbeans.lib.awtextra.AbsoluteConstraints(1565, 153, 250, 70));
 
+        Dashboarrd.setBorderPainted(false);
         Dashboarrd.setContentAreaFilled(false);
-        Dashboarrd.addActionListener(this::DashboarrdActionPerformed);
+        Dashboarrd.setFocusPainted(false);
         getContentPane().add(Dashboarrd, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 260, 170, 40));
 
+        Settings.setBorderPainted(false);
         Settings.setContentAreaFilled(false);
+        Settings.setFocusPainted(false);
         getContentPane().add(Settings, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 1020, 100, 40));
 
+        Logout.setBorderPainted(false);
         Logout.setContentAreaFilled(false);
+        Logout.setFocusPainted(false);
         getContentPane().add(Logout, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 1020, 90, 40));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
-            }
-        ));
+        jTable1.setName("Adoption overview"); // NOI18N
         AdoptionOverrrviewTable.setViewportView(jTable1);
 
-        getContentPane().add(AdoptionOverrrviewTable, new org.netbeans.lib.awtextra.AbsoluteConstraints(432, 420, 1160, 350));
+        getContentPane().add(AdoptionOverrrviewTable, new org.netbeans.lib.awtextra.AbsoluteConstraints(442, 427, 1134, 333));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Admin  Summary Dashboard.png"))); // NOI18N
         jLabel1.setToolTipText("");
@@ -96,13 +135,241 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
         setBounds(0, 0, 1920, 1080);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void DashboarrdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DashboarrdActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_DashboarrdActionPerformed
+    private void configureUi() {
+        styleInvisibleButton(Reports);
+        styleInvisibleButton(LostAndFound);
+        styleInvisibleButton(Applications);
+        styleInvisibleButton(UserManagement);
+        styleInvisibleButton(Notification);
+        styleInvisibleButton(AddAnimal);
+        styleInvisibleButton(Dashboarrd);
+        styleInvisibleButton(Settings);
+        styleInvisibleButton(Logout);
 
-    private void NotificationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NotificationActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_NotificationActionPerformed
+        configureOverviewTable();
+
+        // Keep the complete 1920 x 1080 Figma frame visible inside the window decorations.
+        setPreferredSize(null);
+        getContentPane().setPreferredSize(new java.awt.Dimension(1920, 1080));
+        pack();
+    }
+
+    private void styleInvisibleButton(JButton button) {
+        button.setOpaque(false);
+        button.setContentAreaFilled(false);
+        button.setBorderPainted(false);
+        button.setFocusPainted(false);
+        button.setBorder(BorderFactory.createEmptyBorder());
+        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+    }
+
+    private void configureOverviewTable() {
+        jTable1.setModel(overviewTableModel);
+        jTable1.setRowHeight(50);
+        jTable1.setShowGrid(false);
+        jTable1.setIntercellSpacing(new Dimension(0, 0));
+        jTable1.setBackground(PAGE_BACKGROUND);
+        jTable1.setForeground(TABLE_FOREGROUND);
+        jTable1.setSelectionBackground(SELECTION_BACKGROUND);
+        jTable1.setSelectionForeground(TABLE_FOREGROUND);
+        jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        jTable1.setFocusable(false);
+        jTable1.setFillsViewportHeight(true);
+        jTable1.setFont(TABLE_FONT);
+        jTable1.setBorder(BorderFactory.createEmptyBorder());
+
+        jTable1.getTableHeader().setReorderingAllowed(false);
+        jTable1.getTableHeader().setResizingAllowed(false);
+        jTable1.getTableHeader().setPreferredSize(new Dimension(0, 50));
+        jTable1.getTableHeader().setDefaultRenderer(new OverviewHeaderRenderer());
+        jTable1.getTableHeader().setBackground(PAGE_BACKGROUND);
+        jTable1.getTableHeader().setForeground(TABLE_FOREGROUND);
+        jTable1.getTableHeader().setBorder(BorderFactory.createEmptyBorder());
+
+        TableColumnModel columns = jTable1.getColumnModel();
+        int[] widths = {230, 260, 240, 404};
+        for (int column = 0; column < widths.length; column++) {
+            columns.getColumn(column).setPreferredWidth(widths[column]);
+            columns.getColumn(column).setCellRenderer(new OverviewCellRenderer());
+        }
+
+        AdoptionOverrrviewTable.setBorder(BorderFactory.createEmptyBorder());
+        AdoptionOverrrviewTable.setOpaque(false);
+        AdoptionOverrrviewTable.getViewport().setOpaque(true);
+        AdoptionOverrrviewTable.getViewport().setBackground(PAGE_BACKGROUND);
+        AdoptionOverrrviewTable.getVerticalScrollBar().setUnitIncrement(18);
+    }
+
+    /**
+     * Replaces the table rows with a fresh snapshot from the controller.
+     */
+    public void setOverviewRows(List<OverviewRow> rows) {
+        overviewTableModel.setRows(rows == null
+                ? Collections.<OverviewRow>emptyList() : rows);
+    }
+
+    /**
+     * Sample rows for the "Run File" preview only. The controller should replace
+     * these through {@link #setOverviewRows(List)}.
+     */
+    private void loadPreviewRows() {
+        setOverviewRows(Arrays.asList(
+                new OverviewRow("Bruno", "Ananya Sharma", "07 Oct 2026", "Under review"),
+                new OverviewRow("Juju", "Nisha Karki", "09 Oct 2026", "Meet & greet"),
+                new OverviewRow("Max", "Rohan Adhikari", "06 Oct 2026", "Approved"),
+                new OverviewRow("Bella", "Priya Shrestha", "05 Oct 2026", "Pending"),
+                new OverviewRow("Coco", "Sagar Thapa", "03 Oct 2026", "Approved")
+        ));
+    }
+
+    public void addDashboardListener(java.awt.event.ActionListener listener) {
+        Dashboarrd.addActionListener(listener);
+    }
+
+    public void addNotificationListener(java.awt.event.ActionListener listener) {
+        Notification.addActionListener(listener);
+    }
+
+    public void addAddAnimalListener(java.awt.event.ActionListener listener) {
+        AddAnimal.addActionListener(listener);
+    }
+
+    public void addUserManagementListener(java.awt.event.ActionListener listener) {
+        UserManagement.addActionListener(listener);
+    }
+
+    public void addApplicationsListener(java.awt.event.ActionListener listener) {
+        Applications.addActionListener(listener);
+    }
+
+    public void addLostAndFoundListener(java.awt.event.ActionListener listener) {
+        LostAndFound.addActionListener(listener);
+    }
+
+    public void addReportsListener(java.awt.event.ActionListener listener) {
+        Reports.addActionListener(listener);
+    }
+
+    public void addSettingsListener(java.awt.event.ActionListener listener) {
+        Settings.addActionListener(listener);
+    }
+
+    public void addLogoutListener(java.awt.event.ActionListener listener) {
+        Logout.addActionListener(listener);
+    }
+
+    /** One application summary displayed in the Adoption Overview table. */
+    public static final class OverviewRow {
+        private final String petName;
+        private final String applicant;
+        private final String submittedOn;
+        private final String status;
+
+        public OverviewRow(String petName, String applicant, String submittedOn, String status) {
+            this.petName = petName;
+            this.applicant = applicant;
+            this.submittedOn = submittedOn;
+            this.status = status;
+        }
+
+        public String getPetName() { return petName; }
+
+        public String getApplicant() { return applicant; }
+
+        public String getSubmittedOn() { return submittedOn; }
+
+        public String getStatus() { return status; }
+    }
+
+    private static final class OverviewTableModel extends AbstractTableModel {
+        private static final String[] COLUMNS = {"Pet", "Applicant", "Submitted", "Status"};
+        private final List<OverviewRow> rows = new ArrayList<>();
+
+        void setRows(List<OverviewRow> newRows) {
+            rows.clear();
+            if (newRows != null) {
+                rows.addAll(newRows);
+            }
+            fireTableDataChanged();
+        }
+
+        @Override
+        public int getRowCount() { return rows.size(); }
+
+        @Override
+        public int getColumnCount() { return COLUMNS.length; }
+
+        @Override
+        public String getColumnName(int column) { return COLUMNS[column]; }
+
+        @Override
+        public Class<?> getColumnClass(int columnIndex) { return String.class; }
+
+        @Override
+        public boolean isCellEditable(int rowIndex, int columnIndex) { return false; }
+
+        @Override
+        public Object getValueAt(int rowIndex, int columnIndex) {
+            OverviewRow row = rows.get(rowIndex);
+            switch (columnIndex) {
+                case 0: return row.getPetName();
+                case 1: return row.getApplicant();
+                case 2: return row.getSubmittedOn();
+                case 3: return row.getStatus();
+                default: return null;
+            }
+        }
+    }
+
+    private static final class OverviewHeaderRenderer extends DefaultTableCellRenderer {
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value,
+                boolean isSelected, boolean hasFocus, int row, int column) {
+            super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+            setFont(TABLE_HEADER_FONT);
+            setHorizontalAlignment(SwingConstants.LEFT);
+            setForeground(TABLE_FOREGROUND);
+            setBackground(PAGE_BACKGROUND);
+            setOpaque(true);
+            setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createMatteBorder(0, 0, 1, 0, TABLE_GRID),
+                    BorderFactory.createEmptyBorder(0, 16, 0, 8)));
+            return this;
+        }
+    }
+
+    private static final class OverviewCellRenderer extends DefaultTableCellRenderer {
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value,
+                boolean isSelected, boolean hasFocus, int row, int column) {
+            super.getTableCellRendererComponent(table, value == null ? "" : value,
+                    isSelected, hasFocus, row, column);
+            String text = value == null ? "" : value.toString();
+            setFont(TABLE_FONT);
+            setHorizontalAlignment(SwingConstants.LEFT);
+            setForeground(foregroundForColumn(column, text));
+            setBackground(isSelected ? SELECTION_BACKGROUND : PAGE_BACKGROUND);
+            setOpaque(true);
+            setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(203, 214, 205)),
+                    BorderFactory.createEmptyBorder(0, 16, 0, 8)));
+            return this;
+        }
+
+        private Color foregroundForColumn(int column, String text) {
+            if (column == 3) {
+                if ("Approved".equalsIgnoreCase(text)) {
+                    return APPROVED_COLOR;
+                }
+                if ("Under review".equalsIgnoreCase(text)
+                        || "Pending".equalsIgnoreCase(text)
+                        || "Meet & greet".equalsIgnoreCase(text)) {
+                    return REVIEW_COLOR;
+                }
+            }
+            return TABLE_FOREGROUND;
+        }
+    }
 
     /**
      * @param args the command line arguments
@@ -125,8 +392,12 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new AdminSummaryDashboard().setVisible(true));
+        /* Create, populate for preview, and display the form */
+        java.awt.EventQueue.invokeLater(() -> {
+            AdminSummaryDashboard view = new AdminSummaryDashboard();
+            view.loadPreviewRows();
+            view.setVisible(true);
+        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
