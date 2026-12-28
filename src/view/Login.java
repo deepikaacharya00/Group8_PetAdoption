@@ -19,6 +19,14 @@ public class Login extends javax.swing.JFrame {
     public Login() {
         initComponents();
         setupPlaceholders();
+        showFullArtwork();
+    }
+
+    /** Sizes the window around the 1920 x 1080 artwork so its edges are not cut off. */
+    private void showFullArtwork() {
+        setPreferredSize(null);
+        getContentPane().setPreferredSize(new java.awt.Dimension(1920, 1080));
+        pack();
     }
 
     private void setupPlaceholders() {

@@ -17,7 +17,27 @@ public class BrowsePets extends javax.swing.JFrame {
      */
     public BrowsePets() {
         initComponents();
+        namePetButtons();
+        showFullArtwork();
     }
+
+    /** Sizes the window around the 1920 x 1080 artwork so its edges are not cut off. */
+    private void showFullArtwork() {
+        setPreferredSize(null);
+        getContentPane().setPreferredSize(new java.awt.Dimension(1920, 1080));
+        pack();
+    }
+
+    /** Names each button after the pet on its card; the controller reads it from the click. */
+    private void namePetButtons() {
+        jButton1.setActionCommand("Bruno");
+        jButton2.setActionCommand("Luna");
+        jButton3.setActionCommand("Max");
+        jButton4.setActionCommand("Bella");
+        jButton5.setActionCommand("Charlie");
+        jButton6.setActionCommand("Daisy");
+    }
+
     public void addPetClickListener(java.awt.event.ActionListener listener) {
         jButton1.addActionListener(listener);
         jButton2.addActionListener(listener);
@@ -95,7 +115,8 @@ public class BrowsePets extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new BrowsePets().setVisible(true));
+        java.awt.EventQueue.invokeLater(() ->
+                new controller.BrowsePets(new BrowsePets()).open());
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

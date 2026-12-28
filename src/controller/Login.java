@@ -6,7 +6,6 @@ import java.awt.event.ActionListener;
 import java.sql.SQLException;
 import java.util.Arrays;
 import javax.swing.JOptionPane;
-import view.PetPhotographManagement;
 import view.SignUpView;
 
 /** Handles the Login form without changing its designed layout. */
@@ -63,8 +62,7 @@ public final class Login {
                     return;
                 }
 
-                PetPhotographManagement petView = new PetPhotographManagement();
-                new controller.PetPhotograph(petView, email).open();
+                new controller.BrowsePets(new view.BrowsePets(), email).open();
                 userView.dispose();
             } catch (SQLException ex) {
                 JOptionPane.showMessageDialog(userView,

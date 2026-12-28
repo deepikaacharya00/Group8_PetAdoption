@@ -3,6 +3,7 @@ package controller;
 import dao.UserDao;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.DataTruncation;
 import java.sql.SQLException;
 import java.util.Arrays;
 import java.util.Locale;
@@ -42,8 +43,8 @@ public final class SignupController {
     private final class AddUserListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent event) {
-            String fullName = userView.getFullnameField().getText().trim();
-            String email = userView.getEmailField().getText().trim().toLowerCase(Locale.ROOT);
+            String fullName = userView.getEnteredFullName();
+            String email = userView.getEnteredEmail().toLowerCase(Locale.ROOT);
             char[] password = userView.getPasswordField().getPassword();
             char[] confirmation = userView.getConfirmPasswordField().getPassword();
 
@@ -94,6 +95,10 @@ public final class SignupController {
                         "Account created. You can log in now.", "Success",
                         JOptionPane.INFORMATION_MESSAGE);
                 openLogin();
+            } catch (DataTruncation ex) {
+                JOptionPane.showMessageDialog(userView,
+                        "Your name or email is too long. Please shorten it.",
+                        "Signup failed", JOptionPane.WARNING_MESSAGE);
             } catch (SQLException ex) {
                 JOptionPane.showMessageDialog(userView,
                         "Could not create the account. Check MySQL and try again.",

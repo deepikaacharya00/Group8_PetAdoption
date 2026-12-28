@@ -6,11 +6,21 @@ import javax.swing.JOptionPane;
 public final class PetPhotograph {
     private final view.PetPhotographManagement petView;
     private final String accountEmail;
+    private final String petName;
     private final dao.PetPhotograph petDao = new dao.PetPhotograph();
 
+    /** Shows Bruno, the pet the form is designed around. */
     public PetPhotograph(view.PetPhotographManagement petView, String accountEmail) {
+        this(petView, accountEmail, model.PetProfile.find("Bruno"));
+    }
+
+    /** @param accountEmail the logged-in user's email, or null for a visitor. */
+    public PetPhotograph(view.PetPhotographManagement petView, String accountEmail,
+            model.PetProfile pet) {
         this.petView = petView;
         this.accountEmail = accountEmail;
+        this.petName = pet.getName();
+        petView.showPet(pet);
         petView.addSaveFavouriteListener(event -> saveFavourite());
         petView.addRequestShelterContactListener(event -> requestShelterContact());
         petView.addApplyToAdoptListener(event -> applyToAdopt());
@@ -28,12 +38,25 @@ public final class PetPhotograph {
                         "demo@pawconnect.local").open());
     }
 
+    private boolean isLoggedIn() {
+        if (accountEmail != null && !accountEmail.isBlank()) {
+            return true;
+        }
+        JOptionPane.showMessageDialog(petView,
+                "Log in to your PawConnect account to do this.",
+                "Log in needed", JOptionPane.INFORMATION_MESSAGE);
+        return false;
+    }
+
     private void saveFavourite() {
+        if (!isLoggedIn()) {
+            return;
+        }
         try {
-            boolean saved = petDao.saveFavourite(accountEmail, "Bruno");
+            boolean saved = petDao.saveFavourite(accountEmail, petName);
             String message = saved
-                    ? "Bruno has been saved to your favourites."
-                    : "Bruno is already in your favourites.";
+                    ? petName + " has been saved to your favourites."
+                    : petName + " is already in your favourites.";
             JOptionPane.showMessageDialog(petView, message,
                     "PawConnect favourites", JOptionPane.INFORMATION_MESSAGE);
         } catch (SQLException ex) {
@@ -42,11 +65,14 @@ public final class PetPhotograph {
     }
 
     private void requestShelterContact() {
+        if (!isLoggedIn()) {
+            return;
+        }
         try {
-            boolean saved = petDao.requestShelterContact(accountEmail, "Bruno");
+            boolean saved = petDao.requestShelterContact(accountEmail, petName);
             String message = saved
-                    ? "Your request about Bruno was saved for the PawConnect shelter."
-                    : "A shelter-contact request for Bruno is already saved.";
+                    ? "Your request about " + petName + " was saved for the PawConnect shelter."
+                    : "A shelter-contact request for " + petName + " is already saved.";
             JOptionPane.showMessageDialog(petView, message,
                     "Shelter contact", JOptionPane.INFORMATION_MESSAGE);
         } catch (SQLException ex) {
@@ -56,7 +82,7 @@ public final class PetPhotograph {
 
     private void applyToAdopt() {
         JOptionPane.showMessageDialog(petView,
-                "The adoption application for Bruno is not connected to a form yet.",
+                "The adoption application for " + petName + " is not connected to a form yet.",
                 "Apply to adopt", JOptionPane.INFORMATION_MESSAGE);
     }
 

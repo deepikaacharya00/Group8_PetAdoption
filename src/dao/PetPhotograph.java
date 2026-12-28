@@ -3,7 +3,6 @@ package dao;
 import database.MySqlConnection;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 
 /** Stores pet favourites and shelter contact requests for the signed-in user. */

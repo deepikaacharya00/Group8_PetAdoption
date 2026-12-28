@@ -34,16 +34,8 @@ public class LostPetReport extends javax.swing.JPanel {
     }
 
     public static void main(String[] args) {
-        java.awt.EventQueue.invokeLater(() -> {
-            LostPetReport report = new LostPetReport();
-            new controller.LostPetReportController(report);
-            javax.swing.JFrame frame = new javax.swing.JFrame("PawConnect - Lost Pet Report");
-            frame.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-            frame.setContentPane(report);
-            frame.pack();
-            frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
-        });
+        java.awt.EventQueue.invokeLater(() ->
+                new controller.LostPetReportController(new LostPetReport()).open());
     }
 
     // Put editable controls inside the existing rows to keep the NetBeans layout intact.

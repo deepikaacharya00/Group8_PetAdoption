@@ -8,10 +8,11 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Font;
 import java.awt.Graphics2D;
-import java.awt.Image;
+import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
+import java.util.Locale;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -38,6 +39,7 @@ public class PetPhotographManagement extends javax.swing.JFrame {
     public PetPhotographManagement() {
         initComponents();
         configureUi();
+        showFullArtwork();
     }
 
     /**
@@ -252,6 +254,13 @@ public class PetPhotographManagement extends javax.swing.JFrame {
         setBounds(0, 0, 1920, 1080);
     }// </editor-fold>//GEN-END:initComponents
 
+    /** Sizes the window around the 1920 x 1080 artwork so its edges are not cut off. */
+    private void showFullArtwork() {
+        setPreferredSize(null);
+        getContentPane().setPreferredSize(new java.awt.Dimension(1920, 1080));
+        pack();
+    }
+
     private void configureUi() {
         petPhotoLabel.setIcon(createCoverIcon(PHOTO_WIDTH, PHOTO_HEIGHT));
 
@@ -291,6 +300,70 @@ public class PetPhotographManagement extends javax.swing.JFrame {
         g2.fillRect(0, 0, targetWidth, targetHeight);
         g2.drawImage(source.getImage(), (targetWidth - scaledWidth) / 2,
                 (targetHeight - scaledHeight) / 2, scaledWidth, scaledHeight, null);
+        g2.dispose();
+        return new ImageIcon(image);
+    }
+
+    /** Fills the page with a pet from Browse Pets. Bruno keeps the text designed in the form. */
+    public void showPet(model.PetProfile pet) {
+        if ("Bruno".equals(pet.getName())) {
+            return;
+        }
+        String name = pet.getName();
+        petPhotoLabel.setIcon(createCardPhoto(pet.getPhotoArea()));
+        backgroundLabel.setIcon(createBackground(
+                "Discover pets/ " + pet.getSpecies() + "/ " + name));
+        meetBrunoLabel.setText("Meet " + name);
+        taglineLabel.setText(pet.getFirstTrait() + "        " + pet.getSecondTrait());
+        breedValueLabel.setText(pet.getBreed());
+        ageValueLabel.setText(pet.getAge());
+        genderValueLabel.setText(pet.getGender());
+        sizeValueLabel.setText("Ask the shelter");
+        aboutTitleLabel.setText("A little about " + name);
+        aboutLine1Label.setText(name + " is " + pet.getFirstTrait().toLowerCase(Locale.ROOT)
+                + " and " + pet.getSecondTrait().toLowerCase(Locale.ROOT) + ",");
+        aboutLine2Label.setText("and is looking for a caring home.");
+        aboutLine3Label.setText("Contact the shelter to learn more.");
+        aboutLine4Label.setText("");
+        tagFriendlyLabel.setText(pet.getFirstTrait());
+        tagPlayfulLabel.setText(pet.getSecondTrait());
+        tagEnjoysWalkLabel.setText("");
+        // Two tags instead of three, so give each one more room.
+        tagPanel.add(tagFriendlyLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 4, 220, 34));
+        tagPanel.add(tagPlayfulLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 4, 220, 34));
+        tagPanel.revalidate();
+        careLine1Label.setText("Ask the shelter about " + name + "'s daily care and home needs,");
+        careLine2Label.setText("and about health and vaccination records.");
+        applyToAdoptButton.setText("Apply to adopt " + name);
+    }
+
+    /** Cuts the pet's photo out of the Browse Pets artwork and enlarges it to fit. */
+    private ImageIcon createCardPhoto(Rectangle area) {
+        ImageIcon cards = new ImageIcon(getClass().getResource("/images/BrowsePets.png"));
+        BufferedImage image = new BufferedImage(PHOTO_WIDTH, PHOTO_HEIGHT, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g2 = image.createGraphics();
+        g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        g2.drawImage(cards.getImage(), 0, 0, PHOTO_WIDTH, PHOTO_HEIGHT,
+                area.x, area.y, area.x + area.width, area.y + area.height, null);
+        g2.dispose();
+        return new ImageIcon(image);
+    }
+
+    /** The artwork has "Discover pets/ Dog/ Bruno" drawn into it, so draw this pet's over it. */
+    private ImageIcon createBackground(String breadcrumb) {
+        ImageIcon artwork = new ImageIcon(getClass().getResource("/images/Pet Photograph Management.png"));
+        BufferedImage image = new BufferedImage(artwork.getIconWidth(), artwork.getIconHeight(),
+                BufferedImage.TYPE_INT_RGB);
+        Graphics2D g2 = image.createGraphics();
+        g2.drawImage(artwork.getImage(), 0, 0, null);
+        g2.setColor(new Color(image.getRGB(600, 100)));
+        g2.fillRect(18, 78, 640, 46);
+        g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,
+                RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        g2.setColor(TEXT_COLOR);
+        g2.setFont(new Font("SansSerif", Font.PLAIN, 36));
+        g2.drawString(breadcrumb, 23, 114);
         g2.dispose();
         return new ImageIcon(image);
     }

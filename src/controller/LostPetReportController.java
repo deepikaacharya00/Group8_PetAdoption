@@ -4,7 +4,7 @@ import dao.LostPetReportDao;
 import java.awt.Window;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import model.LostPetReportData;
@@ -25,8 +25,19 @@ public class LostPetReportController {
         reportView.addCancelListener(event -> closeWindow());
     }
 
+    /** Shows the report, creating a window for it when it is not already in one. */
     public void open() {
         reportView.setVisible(true);
+        Window window = SwingUtilities.getWindowAncestor(reportView);
+        if (window == null) {
+            JFrame frame = new JFrame("PawConnect - Lost Pet Report");
+            frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+            frame.setContentPane(reportView);
+            frame.pack();
+            frame.setLocationRelativeTo(null);
+            window = frame;
+        }
+        window.setVisible(true);
     }
 
     private void closeWindow() {
@@ -92,13 +103,15 @@ public class LostPetReportController {
             return "Enter a valid email address.";
         }
 
-        try {
-            if (LocalDate.parse(reportView.getLastSeenDate().trim()).isAfter(LocalDate.now())) {
-                return "Last-seen date cannot be in the future.";
-            }
-        } catch (DateTimeParseException ex) {
-            return "Use YYYY-MM-DD for the last-seen date.";
-        }
-        return null;
+        return ReportRules.firstProblem(
+                ReportRules.checkDate("Last-seen date", reportView.getLastSeenDate()),
+                ReportRules.checkPhone(reportView.getReporterPhone()),
+                ReportRules.checkLength("Pet name", reportView.getPetName(), 120),
+                ReportRules.checkLength("Breed", reportView.getBreed(), 100),
+                ReportRules.checkLength("Color and marks", reportView.getColorAndMarks(), 255),
+                ReportRules.checkLength("Last-seen location", reportView.getLastSeenLocation(), 255),
+                ReportRules.checkLength("Reporter name", reportView.getReporterName(), 120),
+                ReportRules.checkLength("Email", reportView.getReporterEmail(), 254),
+                ReportRules.checkDescription(reportView.getDescription()));
     }
 }

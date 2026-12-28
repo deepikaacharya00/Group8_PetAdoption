@@ -13,6 +13,9 @@ public class SignUpView extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SignUpView.class.getName());
 
+    private static final String FULL_NAME_HINT = "Enter your full name";
+    private static final String EMAIL_HINT = "you@gmail.com";
+
     /**
      * Creates new form SignUpView
      */
@@ -35,6 +38,18 @@ public class SignUpView extends javax.swing.JFrame {
     /** @return the email text field, so the controller can read its value. */
     public javax.swing.JTextField getEmailField() {
         return EmailAddress;
+    }
+
+    /** @return the full name typed by the user, or "" while the box only shows its hint. */
+    public String getEnteredFullName() {
+        String name = FullName.getText().trim();
+        return name.equals(FULL_NAME_HINT) ? "" : name;
+    }
+
+    /** @return the email typed by the user, or "" while the box only shows its hint. */
+    public String getEnteredEmail() {
+        String email = EmailAddress.getText().trim();
+        return email.equals(EMAIL_HINT) ? "" : email;
     }
 
     /** @return the password field, so the controller can read the entered characters. */
@@ -74,12 +89,12 @@ public class SignUpView extends javax.swing.JFrame {
 
 private void setupPlaceholders() {
     // Full Name
-    FullName.setText("Enter your full name");
+    FullName.setText(FULL_NAME_HINT);
     FullName.setForeground(Color.GRAY);
     FullName.addFocusListener(new java.awt.event.FocusAdapter() {
         @Override
         public void focusGained(java.awt.event.FocusEvent evt) {
-            if (FullName.getText().equals("Enter your full name")) {
+            if (FullName.getText().equals(FULL_NAME_HINT)) {
                 FullName.setText("");
                 FullName.setForeground(Color.BLACK);
             }
@@ -87,19 +102,19 @@ private void setupPlaceholders() {
         @Override
         public void focusLost(java.awt.event.FocusEvent evt) {
             if (FullName.getText().isEmpty()) {
-                FullName.setText("Enter your full name");
+                FullName.setText(FULL_NAME_HINT);
                 FullName.setForeground(Color.GRAY);
             }
         }
     });
 
     // Email Address
-    EmailAddress.setText("you@gmail.com");
+    EmailAddress.setText(EMAIL_HINT);
     EmailAddress.setForeground(Color.GRAY);
     EmailAddress.addFocusListener(new java.awt.event.FocusAdapter() {
         @Override
         public void focusGained(java.awt.event.FocusEvent evt) {
-            if (EmailAddress.getText().equals("you@gmail.com")) {
+            if (EmailAddress.getText().equals(EMAIL_HINT)) {
                 EmailAddress.setText("");
                 EmailAddress.setForeground(Color.BLACK);
             }
@@ -107,7 +122,7 @@ private void setupPlaceholders() {
         @Override
         public void focusLost(java.awt.event.FocusEvent evt) {
             if (EmailAddress.getText().isEmpty()) {
-                EmailAddress.setText("you@gmail.com");
+                EmailAddress.setText(EMAIL_HINT);
                 EmailAddress.setForeground(Color.GRAY);
             }
         }

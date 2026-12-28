@@ -2,7 +2,6 @@ package controller;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import javax.swing.JOptionPane;
 
 /**
@@ -81,13 +80,14 @@ public class FoundPetReport {
         if (!email.isEmpty() && !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
             return "Enter a valid email address.";
         }
-        try {
-            if (LocalDate.parse(reportView.getFoundDate().trim()).isAfter(LocalDate.now())) {
-                return "Found date cannot be in the future.";
-            }
-        } catch (DateTimeParseException ex) {
-            return "Use YYYY-MM-DD for the found date.";
-        }
-        return null;
+        return ReportRules.firstProblem(
+                ReportRules.checkDate("Found date", reportView.getFoundDate()),
+                ReportRules.checkPhone(reportView.getFinderPhone()),
+                ReportRules.checkLength("Breed", reportView.getBreed(), 100),
+                ReportRules.checkLength("Color", reportView.getColor(), 255),
+                ReportRules.checkLength("Found location", reportView.getFoundLocation(), 255),
+                ReportRules.checkLength("Your name", reportView.getFinderName(), 120),
+                ReportRules.checkLength("Email", reportView.getFinderEmail(), 254),
+                ReportRules.checkDescription(reportView.getDescription()));
     }
 }

@@ -10,10 +10,17 @@ package controller;
  */
 public class BrowsePets {
     private final view.BrowsePets browseView;
+    private final String accountEmail;
 
+    /** Opens Browse Pets for a visitor who has not logged in. */
     public BrowsePets(view.BrowsePets browseView) {
+        this(browseView, null);
+    }
+
+    public BrowsePets(view.BrowsePets browseView, String accountEmail) {
         this.browseView = browseView;
-        browseView.addPetClickListener(event -> openPetDetail());
+        this.accountEmail = accountEmail;
+        browseView.addPetClickListener(event -> openPetDetail(event.getActionCommand()));
     }
 
     public void open() {
@@ -21,9 +28,13 @@ public class BrowsePets {
         browseView.setVisible(true);
     }
 
-    private void openPetDetail() {
+    private void openPetDetail(String petName) {
+        model.PetProfile pet = model.PetProfile.find(petName);
+        if (pet == null) {
+            return;
+        }
         view.PetPhotographManagement petView = new view.PetPhotographManagement();
-        new controller.PetPhotograph(petView, "demo@pawconnect.local").open();
+        new controller.PetPhotograph(petView, accountEmail, pet).open();
         browseView.dispose();
     }
 }
