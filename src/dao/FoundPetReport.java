@@ -51,7 +51,7 @@ public class FoundPetReport {
      * @return every found-pet report, newest first
      */
     public List<ReportSummary> findAll() throws SQLException {
-        String sql = "SELECT id, COALESCE(NULLIF(breed, ''), species) AS pet_detail, finder_name, status "
+        String sql = "SELECT id, COALESCE(NULLIF(breed, ''), species) AS pet_detail, finder_name, status, created_at "
                 + "FROM found_pet_reports ORDER BY id DESC";
         List<ReportSummary> reports = new ArrayList<>();
         try (Connection connection = mysql.openConnection()) {
@@ -67,11 +67,33 @@ public class FoundPetReport {
                             result.getString("pet_detail"),
                             "Found",
                             result.getString("finder_name"),
-                            result.getString("status")));
+                            result.getString("status"),
+                            result.getTimestamp("created_at").toLocalDateTime().toLocalDate()));
                 }
             }
         }
         return reports;
+    }
+
+    /**
+     * @return how many found-pet reports have this status
+     */
+    public int countByStatus(String status) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM found_pet_reports WHERE status = ?";
+        try (Connection connection = mysql.openConnection()) {
+            if (connection == null) {
+                throw new SQLException("Could not connect to the pawconnect database.");
+            }
+            connection.setCatalog("pawconnect");
+            prepareTable(connection);
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setString(1, status);
+                try (ResultSet result = statement.executeQuery()) {
+                    result.next();
+                    return result.getInt(1);
+                }
+            }
+        }
     }
 
     /**

@@ -65,6 +65,20 @@ public class UserDao {
     }
 
     /**
+     * @return how many accounts have this role
+     */
+    public int countByRole(UserRole role) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM users WHERE role = ?";
+        try (Connection connection = openDatabase(); PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, role.name());
+            try (ResultSet result = statement.executeQuery()) {
+                result.next();
+                return result.getInt(1);
+            }
+        }
+    }
+
+    /**
      * @return true when the role was changed. Admins cannot change their own
      * role.
      */

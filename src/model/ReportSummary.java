@@ -4,9 +4,13 @@
  */
 package model;
 
+import java.time.LocalDate;
+
 /**
  *
  * @author Kevin Rai
  */
-public record ReportSummary(long id, String petDetail, String type, String reportedBy, String status) {
+public record ReportSummary(long id, String petDetail, String type, String reportedBy,
+        String status, LocalDate submittedOn) {
+
 }

@@ -23,14 +23,14 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableColumnModel;
 
 /**
- * Admin summary dashboard. The exported background supplies the page chrome
- * and summary cards; the adoption overview is a real, read-only JTable that
- * can be refreshed by a controller through {@link #setOverviewRows(List)}.
+ * Admin summary dashboard. The exported background supplies the page chrome and
+ * summary cards; the adoption overview is a real, read-only JTable that can be
+ * refreshed by a controller through {@link #setOverviewRows(List)}.
  *
  * @author Kevin
  */
 public class AdminSummaryDashboard extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdminSummaryDashboard.class.getName());
 
     private static final Color PAGE_BACKGROUND = new Color(240, 248, 240);
@@ -66,16 +66,20 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
         Applications = new javax.swing.JButton();
         UserManagement = new javax.swing.JButton();
         Notification = new javax.swing.JButton();
-        AddAnimal = new javax.swing.JButton();
         Dashboarrd = new javax.swing.JButton();
         Settings = new javax.swing.JButton();
+        adoptersLabel = new javax.swing.JLabel();
+        pendingReportsLabel = new javax.swing.JLabel();
+        activeReportsLabel = new javax.swing.JLabel();
+        adoptionsLabel = new javax.swing.JLabel();
+        pendingApplicationsLabel = new javax.swing.JLabel();
+        availableAnimalsLabel = new javax.swing.JLabel();
         Logout = new javax.swing.JButton();
         AdoptionOverrrviewTable = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1920, 1080));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         Reports.setBorderPainted(false);
@@ -103,11 +107,6 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
         Notification.setFocusPainted(false);
         getContentPane().add(Notification, new org.netbeans.lib.awtextra.AbsoluteConstraints(1550, 40, 200, 50));
 
-        AddAnimal.setBorderPainted(false);
-        AddAnimal.setContentAreaFilled(false);
-        AddAnimal.setFocusPainted(false);
-        getContentPane().add(AddAnimal, new org.netbeans.lib.awtextra.AbsoluteConstraints(1565, 153, 250, 70));
-
         Dashboarrd.setBorderPainted(false);
         Dashboarrd.setContentAreaFilled(false);
         Dashboarrd.setFocusPainted(false);
@@ -118,19 +117,48 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
         Settings.setFocusPainted(false);
         getContentPane().add(Settings, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 1020, 100, 40));
 
+        adoptersLabel.setFont(new java.awt.Font("SansSerif", 1, 22)); // NOI18N
+        adoptersLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        adoptersLabel.setText("-");
+        getContentPane().add(adoptersLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1300, 876, 80, 36));
+
+        pendingReportsLabel.setFont(new java.awt.Font("SansSerif", 1, 22)); // NOI18N
+        pendingReportsLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        pendingReportsLabel.setText("-");
+        getContentPane().add(pendingReportsLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1300, 828, 80, 36));
+
+        activeReportsLabel.setFont(new java.awt.Font("SansSerif", 1, 40)); // NOI18N
+        activeReportsLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        activeReportsLabel.setText("-");
+        getContentPane().add(activeReportsLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1308, 325, 270, 50));
+
+        adoptionsLabel.setFont(new java.awt.Font("SansSerif", 1, 40)); // NOI18N
+        adoptionsLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        adoptionsLabel.setText("-");
+        getContentPane().add(adoptionsLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1019, 325, 270, 50));
+
+        pendingApplicationsLabel.setFont(new java.awt.Font("SansSerif", 1, 40)); // NOI18N
+        pendingApplicationsLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        pendingApplicationsLabel.setText("-");
+        getContentPane().add(pendingApplicationsLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 325, 270, 50));
+
+        availableAnimalsLabel.setFont(new java.awt.Font("SansSerif", 1, 40)); // NOI18N
+        availableAnimalsLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        availableAnimalsLabel.setText("-");
+        getContentPane().add(availableAnimalsLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(441, 325, 270, 50));
+
         Logout.setBorderPainted(false);
         Logout.setContentAreaFilled(false);
         Logout.setFocusPainted(false);
         getContentPane().add(Logout, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 1020, 90, 40));
 
-        jTable1.setName("Adoption overview"); // NOI18N
         AdoptionOverrrviewTable.setViewportView(jTable1);
 
         getContentPane().add(AdoptionOverrrviewTable, new org.netbeans.lib.awtextra.AbsoluteConstraints(442, 427, 1134, 333));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Admin  Summary Dashboard.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Admin Summary Dashboard.png"))); // NOI18N
         jLabel1.setToolTipText("");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1920, 1080));
 
         setBounds(0, 0, 1920, 1080);
     }// </editor-fold>//GEN-END:initComponents
@@ -141,7 +169,6 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
         styleInvisibleButton(Applications);
         styleInvisibleButton(UserManagement);
         styleInvisibleButton(Notification);
-        styleInvisibleButton(AddAnimal);
         styleInvisibleButton(Dashboarrd);
         styleInvisibleButton(Settings);
         styleInvisibleButton(Logout);
@@ -209,8 +236,8 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
     }
 
     /**
-     * Sample rows for the "Run File" preview only. The controller should replace
-     * these through {@link #setOverviewRows(List)}.
+     * Sample rows for the "Run File" preview only. The controller should
+     * replace these through {@link #setOverviewRows(List)}.
      */
     private void loadPreviewRows() {
         setOverviewRows(Arrays.asList(
@@ -222,16 +249,21 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
         ));
     }
 
+    /**
+     * Shows the numbers that come from MySQL.
+     */
+    public void setSummary(int activeReports, int pendingReports, int adopters) {
+        activeReportsLabel.setText(String.valueOf(activeReports));
+        pendingReportsLabel.setText(String.valueOf(pendingReports));
+        adoptersLabel.setText(String.valueOf(adopters));
+    }
+
     public void addDashboardListener(java.awt.event.ActionListener listener) {
         Dashboarrd.addActionListener(listener);
     }
 
     public void addNotificationListener(java.awt.event.ActionListener listener) {
         Notification.addActionListener(listener);
-    }
-
-    public void addAddAnimalListener(java.awt.event.ActionListener listener) {
-        AddAnimal.addActionListener(listener);
     }
 
     public void addUserManagementListener(java.awt.event.ActionListener listener) {
@@ -258,8 +290,11 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
         Logout.addActionListener(listener);
     }
 
-    /** One application summary displayed in the Adoption Overview table. */
+    /**
+     * One application summary displayed in the Adoption Overview table.
+     */
     public static final class OverviewRow {
+
         private final String petName;
         private final String applicant;
         private final String submittedOn;
@@ -272,17 +307,26 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
             this.status = status;
         }
 
-        public String getPetName() { return petName; }
+        public String getPetName() {
+            return petName;
+        }
 
-        public String getApplicant() { return applicant; }
+        public String getApplicant() {
+            return applicant;
+        }
 
-        public String getSubmittedOn() { return submittedOn; }
+        public String getSubmittedOn() {
+            return submittedOn;
+        }
 
-        public String getStatus() { return status; }
+        public String getStatus() {
+            return status;
+        }
     }
 
     private static final class OverviewTableModel extends AbstractTableModel {
-        private static final String[] COLUMNS = {"Pet", "Applicant", "Submitted", "Status"};
+
+        private static final String[] COLUMNS = {"Pet", "Reported by", "Submitted", "Status"};
         private final List<OverviewRow> rows = new ArrayList<>();
 
         void setRows(List<OverviewRow> newRows) {
@@ -294,34 +338,50 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
         }
 
         @Override
-        public int getRowCount() { return rows.size(); }
+        public int getRowCount() {
+            return rows.size();
+        }
 
         @Override
-        public int getColumnCount() { return COLUMNS.length; }
+        public int getColumnCount() {
+            return COLUMNS.length;
+        }
 
         @Override
-        public String getColumnName(int column) { return COLUMNS[column]; }
+        public String getColumnName(int column) {
+            return COLUMNS[column];
+        }
 
         @Override
-        public Class<?> getColumnClass(int columnIndex) { return String.class; }
+        public Class<?> getColumnClass(int columnIndex) {
+            return String.class;
+        }
 
         @Override
-        public boolean isCellEditable(int rowIndex, int columnIndex) { return false; }
+        public boolean isCellEditable(int rowIndex, int columnIndex) {
+            return false;
+        }
 
         @Override
         public Object getValueAt(int rowIndex, int columnIndex) {
             OverviewRow row = rows.get(rowIndex);
             switch (columnIndex) {
-                case 0: return row.getPetName();
-                case 1: return row.getApplicant();
-                case 2: return row.getSubmittedOn();
-                case 3: return row.getStatus();
-                default: return null;
+                case 0:
+                    return row.getPetName();
+                case 1:
+                    return row.getApplicant();
+                case 2:
+                    return row.getSubmittedOn();
+                case 3:
+                    return row.getStatus();
+                default:
+                    return null;
             }
         }
     }
 
     private static final class OverviewHeaderRenderer extends DefaultTableCellRenderer {
+
         @Override
         public Component getTableCellRendererComponent(JTable table, Object value,
                 boolean isSelected, boolean hasFocus, int row, int column) {
@@ -339,6 +399,7 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
     }
 
     private static final class OverviewCellRenderer extends DefaultTableCellRenderer {
+
         @Override
         public Component getTableCellRendererComponent(JTable table, Object value,
                 boolean isSelected, boolean hasFocus, int row, int column) {
@@ -401,7 +462,6 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton AddAnimal;
     private javax.swing.JScrollPane AdoptionOverrrviewTable;
     private javax.swing.JButton Applications;
     private javax.swing.JButton Dashboarrd;
@@ -411,7 +471,13 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
     private javax.swing.JButton Reports;
     private javax.swing.JButton Settings;
     private javax.swing.JButton UserManagement;
+    private javax.swing.JLabel activeReportsLabel;
+    private javax.swing.JLabel adoptersLabel;
+    private javax.swing.JLabel adoptionsLabel;
+    private javax.swing.JLabel availableAnimalsLabel;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JTable jTable1;
+    private javax.swing.JLabel pendingApplicationsLabel;
+    private javax.swing.JLabel pendingReportsLabel;
     // End of variables declaration//GEN-END:variables
 }
