@@ -25,13 +25,12 @@ import javax.swing.table.JTableHeader;
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-
 /**
  *
  * @author Kevin
  */
 public class ReportManagementAndStatusHistory extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ReportManagementAndStatusHistory.class.getName());
 
     private static final Color TABLE_BACKGROUND = new Color(240, 248, 240);
@@ -71,6 +70,8 @@ public class ReportManagementAndStatusHistory extends javax.swing.JFrame {
         animalListingsTextLabel = new javax.swing.JLabel();
         reportTableScrollPane = new javax.swing.JScrollPane();
         reportTable = new javax.swing.JTable();
+        approveButton = new javax.swing.JButton();
+        rejectButton = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -139,13 +140,22 @@ public class ReportManagementAndStatusHistory extends javax.swing.JFrame {
 
         getContentPane().add(reportTableScrollPane, new org.netbeans.lib.awtextra.AbsoluteConstraints(437, 325, 1389, 629));
 
+        approveButton.setText("Approve");
+        getContentPane().add(approveButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1440, 262, 185, 50));
+
+        rejectButton.setText("Reject");
+        getContentPane().add(rejectButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1640, 262, 185, 50));
+
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Report Management & Status History.png"))); // NOI18N
         getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         setBounds(0, 0, 1920, 1080);
     }// </editor-fold>//GEN-END:initComponents
 
-    /** Sizes the window around the 1920 x 1080 artwork so its edges are not cut off. */
+    /**
+     * Sizes the window around the 1920 x 1080 artwork so its edges are not cut
+     * off.
+     */
     private void showFullArtwork() {
         setPreferredSize(null);
         getContentPane().setPreferredSize(new java.awt.Dimension(1920, 1080));
@@ -232,10 +242,33 @@ public class ReportManagementAndStatusHistory extends javax.swing.JFrame {
                 int viewColumn = reportTable.columnAtPoint(event.getPoint());
                 reportTable.setCursor(viewRow >= 0
                         && viewColumn == ReportTableModel.HISTORY_COLUMN
-                        ? Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
-                        : Cursor.getDefaultCursor());
+                                ? Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
+                                : Cursor.getDefaultCursor());
             }
         });
+    }
+
+    /**
+     * @return the selected report, or null when no row is selected.
+     */
+    public ReportRow getSelectedReport() {
+        int row = reportTable.getSelectedRow();
+        if (row == -1) {
+            return null;
+        }
+        return reportTableModel.getRow(row);
+    }
+
+    public void addApproveListener(java.awt.event.ActionListener listener) {
+        approveButton.addActionListener(listener);
+    }
+
+    public void addRejectListener(java.awt.event.ActionListener listener) {
+        rejectButton.addActionListener(listener);
+    }
+
+    public void addDashboardListener(java.awt.event.ActionListener listener) {
+        navDashboard.addActionListener(listener);
     }
 
     /**
@@ -255,8 +288,8 @@ public class ReportManagementAndStatusHistory extends javax.swing.JFrame {
     }
 
     /**
-     * Sample rows for the "Run File" preview only. The controller should replace
-     * these through {@link #setReportRows(List)}.
+     * Sample rows for the "Run File" preview only. The controller should
+     * replace these through {@link #setReportRows(List)}.
      */
     private void loadPreviewRows() {
         List<ReportRow> preview = new ArrayList<>();
@@ -272,6 +305,7 @@ public class ReportManagementAndStatusHistory extends javax.swing.JFrame {
      * One row for the report-management table.
      */
     public static final class ReportRow {
+
         private final String id;
         private final String petDetail;
         private final String reportType;
@@ -289,20 +323,33 @@ public class ReportManagementAndStatusHistory extends javax.swing.JFrame {
             this.historyStatus = historyStatus;
         }
 
-        public String getId() { return id; }
+        public String getId() {
+            return id;
+        }
 
-        public String getPetDetail() { return petDetail; }
+        public String getPetDetail() {
+            return petDetail;
+        }
 
-        public String getReportType() { return reportType; }
+        public String getReportType() {
+            return reportType;
+        }
 
-        public String getReportedBy() { return reportedBy; }
+        public String getReportedBy() {
+            return reportedBy;
+        }
 
-        public String getReportStatus() { return reportStatus; }
+        public String getReportStatus() {
+            return reportStatus;
+        }
 
-        public String getHistoryStatus() { return historyStatus; }
+        public String getHistoryStatus() {
+            return historyStatus;
+        }
     }
 
     private static final class ReportTableModel extends AbstractTableModel {
+
         private static final int HISTORY_COLUMN = 5;
         private static final String[] COLUMNS = {
             "ID", "Pet Detail", "Report Type", "Reported by", "Report Status", "History Status"
@@ -320,36 +367,54 @@ public class ReportManagementAndStatusHistory extends javax.swing.JFrame {
         }
 
         @Override
-        public int getRowCount() { return rows.size(); }
+        public int getRowCount() {
+            return rows.size();
+        }
 
         @Override
-        public int getColumnCount() { return COLUMNS.length; }
+        public int getColumnCount() {
+            return COLUMNS.length;
+        }
 
         @Override
-        public String getColumnName(int column) { return COLUMNS[column]; }
+        public String getColumnName(int column) {
+            return COLUMNS[column];
+        }
 
         @Override
-        public Class<?> getColumnClass(int columnIndex) { return String.class; }
+        public Class<?> getColumnClass(int columnIndex) {
+            return String.class;
+        }
 
         @Override
-        public boolean isCellEditable(int rowIndex, int columnIndex) { return false; }
+        public boolean isCellEditable(int rowIndex, int columnIndex) {
+            return false;
+        }
 
         @Override
         public Object getValueAt(int rowIndex, int columnIndex) {
             ReportRow row = rows.get(rowIndex);
             switch (columnIndex) {
-                case 0: return row.getId();
-                case 1: return row.getPetDetail();
-                case 2: return row.getReportType();
-                case 3: return row.getReportedBy();
-                case 4: return row.getReportStatus();
-                case 5: return row.getHistoryStatus();
-                default: return null;
+                case 0:
+                    return row.getId();
+                case 1:
+                    return row.getPetDetail();
+                case 2:
+                    return row.getReportType();
+                case 3:
+                    return row.getReportedBy();
+                case 4:
+                    return row.getReportStatus();
+                case 5:
+                    return row.getHistoryStatus();
+                default:
+                    return null;
             }
         }
     }
 
     private static final class ReportTextRenderer extends DefaultTableCellRenderer {
+
         @Override
         public Component getTableCellRendererComponent(JTable table, Object value,
                 boolean isSelected, boolean hasFocus, int row, int column) {
@@ -368,6 +433,7 @@ public class ReportManagementAndStatusHistory extends javax.swing.JFrame {
     }
 
     private static final class ReportHeaderRenderer extends DefaultTableCellRenderer {
+
         @Override
         public Component getTableCellRendererComponent(JTable table, Object value,
                 boolean isSelected, boolean hasFocus, int row, int column) {
@@ -416,6 +482,7 @@ public class ReportManagementAndStatusHistory extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel animalListingsTextLabel;
+    private javax.swing.JButton approveButton;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JButton navAnimalListings;
     private javax.swing.JButton navApplications;
@@ -423,6 +490,7 @@ public class ReportManagementAndStatusHistory extends javax.swing.JFrame {
     private javax.swing.JButton navLostFound;
     private javax.swing.JButton navReports;
     private javax.swing.JButton notificationButton;
+    private javax.swing.JButton rejectButton;
     private javax.swing.JTable reportTable;
     private javax.swing.JScrollPane reportTableScrollPane;
     // End of variables declaration//GEN-END:variables

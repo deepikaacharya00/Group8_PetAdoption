@@ -7,10 +7,14 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+import model.ReportSummary;
 
 public class FoundPetReport {
 
     private final MySqlConnection mysql = new MySqlConnection();
+    private final ReportHistory history = new ReportHistory();
 
     /**
      * @param submittedBy the email of the account that sent the report
@@ -39,6 +43,79 @@ public class FoundPetReport {
                 statement.setString(9, report.getDescription());
                 statement.setString(10, submittedBy);
                 return statement.executeUpdate() == 1;
+            }
+        }
+    }
+
+    /**
+     * @return every found-pet report, newest first
+     */
+    public List<ReportSummary> findAll() throws SQLException {
+        String sql = "SELECT id, COALESCE(NULLIF(breed, ''), species) AS pet_detail, finder_name, status "
+                + "FROM found_pet_reports ORDER BY id DESC";
+        List<ReportSummary> reports = new ArrayList<>();
+        try (Connection connection = mysql.openConnection()) {
+            if (connection == null) {
+                throw new SQLException("Could not connect to the pawconnect database.");
+            }
+            connection.setCatalog("pawconnect");
+            prepareTable(connection);
+            try (PreparedStatement statement = connection.prepareStatement(sql); ResultSet result = statement.executeQuery()) {
+                while (result.next()) {
+                    reports.add(new ReportSummary(
+                            result.getLong("id"),
+                            result.getString("pet_detail"),
+                            "Found",
+                            result.getString("finder_name"),
+                            result.getString("status")));
+                }
+            }
+        }
+        return reports;
+    }
+
+    /**
+     * @return true when the status was changed. Only an admin can change it.
+     */
+    public boolean changeStatus(long reportId, String newStatus, String adminEmail) throws SQLException {
+        String find = "SELECT status FROM found_pet_reports WHERE id = ? FOR UPDATE";
+        String update = "UPDATE found_pet_reports AS report "
+                + "JOIN users AS boss ON boss.email = ? AND boss.role = 'ADMIN' "
+                + "SET report.status = ? "
+                + "WHERE report.id = ? AND report.status <> ?";
+        try (Connection connection = mysql.openConnection()) {
+            if (connection == null) {
+                throw new SQLException("Could not connect to the pawconnect database.");
+            }
+            connection.setCatalog("pawconnect");
+            history.prepareTable(connection);
+            connection.setAutoCommit(false);
+            try {
+                String oldStatus = null;
+                try (PreparedStatement statement = connection.prepareStatement(find)) {
+                    statement.setLong(1, reportId);
+                    try (ResultSet result = statement.executeQuery()) {
+                        if (result.next()) {
+                            oldStatus = result.getString("status");
+                        }
+                    }
+                }
+                boolean changed;
+                try (PreparedStatement statement = connection.prepareStatement(update)) {
+                    statement.setString(1, adminEmail);
+                    statement.setString(2, newStatus);
+                    statement.setLong(3, reportId);
+                    statement.setString(4, newStatus);
+                    changed = statement.executeUpdate() == 1;
+                }
+                if (changed) {
+                    history.add(connection, "Found", reportId, oldStatus, newStatus, adminEmail);
+                }
+                connection.commit();
+                return changed;
+            } catch (SQLException ex) {
+                connection.rollback();
+                throw ex;
             }
         }
     }
