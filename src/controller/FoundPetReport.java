@@ -10,15 +10,21 @@ import javax.swing.JOptionPane;
 public class FoundPetReport {
 
     private final view.FoundPetReport reportView;
+    private final String accountEmail;
     private final dao.FoundPetReport reportDao = new dao.FoundPetReport();
 
-    public FoundPetReport(view.FoundPetReport reportView) {
+    /**
+     * @param accountEmail the email of the account that is logged in
+     */
+    public FoundPetReport(view.FoundPetReport reportView, String accountEmail) {
         if (reportView == null) {
             throw new IllegalArgumentException("FoundPetReport view cannot be null.");
         }
         this.reportView = reportView;
+        this.accountEmail = accountEmail;
         reportView.addSubmitListener(event -> submit());
         reportView.addClearListener(event -> reportView.clearFields());
+        reportView.addDiscoverPetsListener(event -> openBrowsePets());
     }
 
     public void open() {
@@ -26,10 +32,17 @@ public class FoundPetReport {
         reportView.setVisible(true);
     }
 
-    /** Lets NetBeans run this screen directly with Run File. */
+    private void openBrowsePets() {
+        new controller.BrowsePets(new view.BrowsePets(), accountEmail).open();
+        reportView.dispose();
+    }
+
+    /**
+     * Lets NetBeans run this screen directly with Run File.
+     */
     public static void main(String[] args) {
-        java.awt.EventQueue.invokeLater(() ->
-                new FoundPetReport(new view.FoundPetReport()).open());
+        java.awt.EventQueue.invokeLater(()
+                -> new FoundPetReport(new view.FoundPetReport(), "test@example.com").open());
     }
 
     private void submit() {
@@ -51,7 +64,7 @@ public class FoundPetReport {
                 reportView.getFinderEmail().trim(),
                 reportView.getDescription().trim());
         try {
-            if (reportDao.save(report)) {
+            if (reportDao.save(report, accountEmail)) {
                 JOptionPane.showMessageDialog(reportView,
                         "Found pet report saved successfully.", "Report submitted",
                         JOptionPane.INFORMATION_MESSAGE);

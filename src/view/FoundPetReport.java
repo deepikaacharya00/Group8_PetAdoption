@@ -88,6 +88,7 @@ public class FoundPetReport extends javax.swing.JFrame {
         descriptionInput = new javax.swing.JTextArea();
         submitButton = new javax.swing.JButton();
         clearButton = new javax.swing.JButton();
+        discoverPetsButton = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -221,6 +222,11 @@ public class FoundPetReport extends javax.swing.JFrame {
         clearButton.setOpaque(true);
         clearButton.setText("Clear");
         getContentPane().add(clearButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1628, 269, 246, 54));
+
+        discoverPetsButton.setBorderPainted(false);
+        discoverPetsButton.setContentAreaFilled(false);
+        discoverPetsButton.setFocusPainted(false);
+        getContentPane().add(discoverPetsButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 338, 245, 52));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Found pet Report.png"))); // NOI18N
         jLabel1.setText("jLabel1");
@@ -384,6 +390,10 @@ public class FoundPetReport extends javax.swing.JFrame {
             return arrow;
         }
     }
+    
+    public void addDiscoverPetsListener(ActionListener listener) {
+        discoverPetsButton.addActionListener(listener);
+    }
 
     public void addSubmitListener(ActionListener listener) {
         submitButton.addActionListener(listener);
@@ -466,7 +476,7 @@ public class FoundPetReport extends javax.swing.JFrame {
 
         /* Create and display the form with its controller attached. */
         java.awt.EventQueue.invokeLater(() ->
-                new controller.FoundPetReport(new FoundPetReport()).open());
+                new controller.FoundPetReport(new FoundPetReport(), "test@example.com").open());
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -484,6 +494,7 @@ public class FoundPetReport extends javax.swing.JFrame {
     private javax.swing.JLabel descriptionLabel;
     private javax.swing.JPanel descriptionRow;
     private javax.swing.JScrollPane descriptionScrollPane;
+    private javax.swing.JButton discoverPetsButton;
     private javax.swing.JTextField finderEmailInput;
     private javax.swing.JLabel finderEmailLabel;
     private javax.swing.JPanel finderEmailRow;

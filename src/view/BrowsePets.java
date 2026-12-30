@@ -9,7 +9,7 @@ package view;
  * @author Kevin
  */
 public class BrowsePets extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(BrowsePets.class.getName());
 
     /**
@@ -21,14 +21,20 @@ public class BrowsePets extends javax.swing.JFrame {
         showFullArtwork();
     }
 
-    /** Sizes the window around the 1920 x 1080 artwork so its edges are not cut off. */
+    /**
+     * Sizes the window around the 1920 x 1080 artwork so its edges are not cut
+     * off.
+     */
     private void showFullArtwork() {
         setPreferredSize(null);
         getContentPane().setPreferredSize(new java.awt.Dimension(1920, 1080));
         pack();
     }
 
-    /** Names each button after the pet on its card; the controller reads it from the click. */
+    /**
+     * Names each button after the pet on its card; the controller reads it from
+     * the click.
+     */
     private void namePetButtons() {
         jButton1.setActionCommand("Bruno");
         jButton2.setActionCommand("Luna");
@@ -36,6 +42,10 @@ public class BrowsePets extends javax.swing.JFrame {
         jButton4.setActionCommand("Bella");
         jButton5.setActionCommand("Charlie");
         jButton6.setActionCommand("Daisy");
+    }
+
+    public void addLostFoundListener(java.awt.event.ActionListener listener) {
+        lostFoundButton.addActionListener(listener);
     }
 
     public void addPetClickListener(java.awt.event.ActionListener listener) {
@@ -46,8 +56,6 @@ public class BrowsePets extends javax.swing.JFrame {
         jButton5.addActionListener(listener);
         jButton6.addActionListener(listener);
     }
-
-
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -64,6 +72,7 @@ public class BrowsePets extends javax.swing.JFrame {
         jButton4 = new javax.swing.JButton();
         jButton5 = new javax.swing.JButton();
         jButton6 = new javax.swing.JButton();
+        lostFoundButton = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -86,6 +95,11 @@ public class BrowsePets extends javax.swing.JFrame {
 
         jButton6.setContentAreaFilled(false);
         getContentPane().add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(1290, 860, 110, 40));
+
+        lostFoundButton.setBorderPainted(false);
+        lostFoundButton.setContentAreaFilled(false);
+        lostFoundButton.setFocusPainted(false);
+        getContentPane().add(lostFoundButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(605, 22, 185, 50));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/BrowsePets.png"))); // NOI18N
         getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
@@ -115,8 +129,8 @@ public class BrowsePets extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() ->
-                new controller.BrowsePets(new BrowsePets()).open());
+        java.awt.EventQueue.invokeLater(()
+                -> new controller.BrowsePets(new BrowsePets()).open());
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -127,5 +141,6 @@ public class BrowsePets extends javax.swing.JFrame {
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JButton lostFoundButton;
     // End of variables declaration//GEN-END:variables
 }
