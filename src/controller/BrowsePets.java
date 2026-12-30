@@ -24,7 +24,7 @@ public class BrowsePets {
         this.browseView = browseView;
         this.accountEmail = accountEmail;
         browseView.addPetClickListener(event -> openPetDetail(event.getActionCommand()));
-        browseView.addLostFoundListener(event -> openFoundPetReport());
+        browseView.addLostFoundListener(event -> openFoundPets());
     }
 
     public void open() {
@@ -32,8 +32,8 @@ public class BrowsePets {
         browseView.setVisible(true);
     }
 
-    private void openFoundPetReport() {
-        new controller.FoundPetReport(new view.FoundPetReport(), accountEmail).open();
+    private void openFoundPets() {
+        new controller.FoundPets(new view.FoundPets(), accountEmail).open();
         browseView.dispose();
     }
 

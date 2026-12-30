@@ -10,6 +10,7 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import model.ReportSummary;
+import model.FoundPet;
 
 public class FoundPetReport {
 
@@ -73,6 +74,33 @@ public class FoundPetReport {
             }
         }
         return reports;
+    }
+
+    /**
+     * @return the approved reports, without the finder's contact details
+     */
+    public List<FoundPet> findApproved() throws SQLException {
+        String sql = "SELECT COALESCE(NULLIF(breed, ''), species) AS pet, color, found_location, found_date, description "
+                + "FROM found_pet_reports WHERE status = 'APPROVED' ORDER BY found_date DESC, id DESC";
+        List<FoundPet> pets = new ArrayList<>();
+        try (Connection connection = mysql.openConnection()) {
+            if (connection == null) {
+                throw new SQLException("Could not connect to the pawconnect database.");
+            }
+            connection.setCatalog("pawconnect");
+            prepareTable(connection);
+            try (PreparedStatement statement = connection.prepareStatement(sql); ResultSet result = statement.executeQuery()) {
+                while (result.next()) {
+                    pets.add(new FoundPet(
+                            result.getString("pet"),
+                            result.getString("color"),
+                            result.getString("found_location"),
+                            result.getDate("found_date").toLocalDate(),
+                            result.getString("description")));
+                }
+            }
+        }
+        return pets;
     }
 
     /**
