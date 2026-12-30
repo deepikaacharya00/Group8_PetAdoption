@@ -47,6 +47,7 @@
           <AbsoluteConstraints x="504" y="195" width="1076" height="55"/>
         </Constraint>
       </Constraints>
+
       <Layout class="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout">
         <Property name="useNullLayout" type="boolean" value="false"/>
       </Layout>
@@ -92,6 +93,7 @@
           <AbsoluteConstraints x="504" y="289" width="1076" height="55"/>
         </Constraint>
       </Constraints>
+
       <Layout class="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout">
         <Property name="useNullLayout" type="boolean" value="false"/>
       </Layout>
@@ -137,6 +139,7 @@
           <AbsoluteConstraints x="504" y="381" width="1076" height="55"/>
         </Constraint>
       </Constraints>
+
       <Layout class="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout">
         <Property name="useNullLayout" type="boolean" value="false"/>
       </Layout>
@@ -182,6 +185,7 @@
           <AbsoluteConstraints x="504" y="463" width="1076" height="54"/>
         </Constraint>
       </Constraints>
+
       <Layout class="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout">
         <Property name="useNullLayout" type="boolean" value="false"/>
       </Layout>
@@ -227,6 +231,7 @@
           <AbsoluteConstraints x="504" y="549" width="1076" height="54"/>
         </Constraint>
       </Constraints>
+
       <Layout class="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout">
         <Property name="useNullLayout" type="boolean" value="false"/>
       </Layout>
@@ -272,6 +277,7 @@
           <AbsoluteConstraints x="504" y="632" width="1076" height="55"/>
         </Constraint>
       </Constraints>
+
       <Layout class="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout">
         <Property name="useNullLayout" type="boolean" value="false"/>
       </Layout>
@@ -317,6 +323,7 @@
           <AbsoluteConstraints x="504" y="723" width="1076" height="54"/>
         </Constraint>
       </Constraints>
+
       <Layout class="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout">
         <Property name="useNullLayout" type="boolean" value="false"/>
       </Layout>
@@ -362,6 +369,7 @@
           <AbsoluteConstraints x="504" y="806" width="1076" height="55"/>
         </Constraint>
       </Constraints>
+
       <Layout class="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout">
         <Property name="useNullLayout" type="boolean" value="false"/>
       </Layout>
@@ -407,6 +415,7 @@
           <AbsoluteConstraints x="504" y="893" width="1076" height="146"/>
         </Constraint>
       </Constraints>
+
       <Layout class="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout">
         <Property name="useNullLayout" type="boolean" value="false"/>
       </Layout>
@@ -437,9 +446,11 @@
               <AbsoluteConstraints x="179" y="1" width="896" height="144"/>
             </Constraint>
           </Constraints>
+
           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
           <SubComponents>
-            <Component class="javax.swing.JTextArea" name="descriptionInput"/>
+            <Component class="javax.swing.JTextArea" name="descriptionInput">
+            </Component>
           </SubComponents>
         </Container>
       </SubComponents>
@@ -449,7 +460,6 @@
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="42" green="6b" red="30" type="rgb"/>
         </Property>
-        <Property name="contentAreaFilled" type="boolean" value="true"/>
         <Property name="focusPainted" type="boolean" value="false"/>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="SansSerif" size="21" style="1"/>
@@ -471,7 +481,6 @@
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="f0" green="f8" red="f0" type="rgb"/>
         </Property>
-        <Property name="contentAreaFilled" type="boolean" value="true"/>
         <Property name="focusPainted" type="boolean" value="false"/>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="SansSerif" size="21" style="1"/>

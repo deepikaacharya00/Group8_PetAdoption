@@ -6,6 +6,7 @@ import java.awt.event.ActionListener;
 import java.sql.SQLException;
 import java.util.Arrays;
 import javax.swing.JOptionPane;
+import model.UserRole;
 import view.SignUpView;
 
 /** Handles the Login form without changing its designed layout. */
@@ -55,14 +56,19 @@ public final class Login {
                     JOptionPane.showMessageDialog(userView, "Enter a valid email address.");
                     return;
                 }
-                if (!userDao.login(email, password)) {
+                UserRole role = userDao.login(email, password);
+                if (role == null) {
                     JOptionPane.showMessageDialog(userView,
                             "Email or password is incorrect.", "Login failed",
                             JOptionPane.WARNING_MESSAGE);
                     return;
                 }
 
-                new controller.BrowsePets(new view.BrowsePets(), email).open();
+                if (role == UserRole.ADMIN) {
+                    new controller.AdminSummaryDashboard(new view.AdminSummaryDashboard(), email).open();
+                } else {
+                    new controller.BrowsePets(new view.BrowsePets(), email).open();
+                }
                 userView.dispose();
             } catch (SQLException ex) {
                 JOptionPane.showMessageDialog(userView,

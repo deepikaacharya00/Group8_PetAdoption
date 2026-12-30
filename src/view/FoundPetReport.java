@@ -60,7 +60,7 @@ public class FoundPetReport extends javax.swing.JFrame {
 
         speciesRow = new javax.swing.JPanel();
         speciesLabel = new javax.swing.JLabel();
-        speciesInput = new javax.swing.JComboBox<>();
+        speciesInput = new javax.swing.JComboBox();
         breedRow = new javax.swing.JPanel();
         breedLabel = new javax.swing.JLabel();
         breedInput = new javax.swing.JTextField();
@@ -102,7 +102,6 @@ public class FoundPetReport extends javax.swing.JFrame {
         speciesLabel.setForeground(new java.awt.Color(20, 20, 20));
         speciesLabel.setText("Species :");
         speciesRow.add(speciesLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 131, 53));
-
         speciesRow.add(speciesInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(132, 1, 943, 53));
 
         getContentPane().add(speciesRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 195, 1076, 55));
@@ -115,7 +114,6 @@ public class FoundPetReport extends javax.swing.JFrame {
         breedLabel.setForeground(new java.awt.Color(20, 20, 20));
         breedLabel.setText("Breed :");
         breedRow.add(breedLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 113, 53));
-
         breedRow.add(breedInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(114, 1, 961, 53));
 
         getContentPane().add(breedRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 289, 1076, 55));
@@ -128,7 +126,6 @@ public class FoundPetReport extends javax.swing.JFrame {
         colorLabel.setForeground(new java.awt.Color(20, 20, 20));
         colorLabel.setText("Color :");
         colorRow.add(colorLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 109, 53));
-
         colorRow.add(colorInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 1, 965, 53));
 
         getContentPane().add(colorRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 381, 1076, 55));
@@ -141,7 +138,6 @@ public class FoundPetReport extends javax.swing.JFrame {
         locationLabel.setForeground(new java.awt.Color(20, 20, 20));
         locationLabel.setText("Found Location :");
         locationRow.add(locationLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 231, 52));
-
         locationRow.add(locationInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(232, 1, 843, 52));
 
         getContentPane().add(locationRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 463, 1076, 54));
@@ -154,7 +150,6 @@ public class FoundPetReport extends javax.swing.JFrame {
         dateLabel.setForeground(new java.awt.Color(20, 20, 20));
         dateLabel.setText("Found Date :");
         dateRow.add(dateLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 183, 52));
-
         dateRow.add(dateInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(184, 1, 891, 52));
 
         getContentPane().add(dateRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 549, 1076, 54));
@@ -167,7 +162,6 @@ public class FoundPetReport extends javax.swing.JFrame {
         finderNameLabel.setForeground(new java.awt.Color(20, 20, 20));
         finderNameLabel.setText("Finder Name :");
         finderNameRow.add(finderNameLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 198, 53));
-
         finderNameRow.add(finderNameInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(199, 1, 876, 53));
 
         getContentPane().add(finderNameRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 632, 1076, 55));
@@ -180,7 +174,6 @@ public class FoundPetReport extends javax.swing.JFrame {
         finderPhoneLabel.setForeground(new java.awt.Color(20, 20, 20));
         finderPhoneLabel.setText("Finder Phone :");
         finderPhoneRow.add(finderPhoneLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 202, 52));
-
         finderPhoneRow.add(finderPhoneInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(203, 1, 872, 52));
 
         getContentPane().add(finderPhoneRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 723, 1076, 54));
@@ -193,7 +186,6 @@ public class FoundPetReport extends javax.swing.JFrame {
         finderEmailLabel.setForeground(new java.awt.Color(20, 20, 20));
         finderEmailLabel.setText("Finder Email :");
         finderEmailRow.add(finderEmailLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 195, 53));
-
         finderEmailRow.add(finderEmailInput, new org.netbeans.lib.awtextra.AbsoluteConstraints(196, 1, 879, 53));
 
         getContentPane().add(finderEmailRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 806, 1076, 55));
@@ -209,12 +201,12 @@ public class FoundPetReport extends javax.swing.JFrame {
         descriptionRow.add(descriptionLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 1, 178, 144));
 
         descriptionScrollPane.setViewportView(descriptionInput);
+
         descriptionRow.add(descriptionScrollPane, new org.netbeans.lib.awtextra.AbsoluteConstraints(179, 1, 896, 144));
 
         getContentPane().add(descriptionRow, new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 893, 1076, 146));
 
         submitButton.setBackground(new java.awt.Color(48, 107, 66));
-        submitButton.setContentAreaFilled(true);
         submitButton.setFocusPainted(false);
         submitButton.setFont(new java.awt.Font("SansSerif", 1, 21)); // NOI18N
         submitButton.setForeground(new java.awt.Color(255, 255, 255));
@@ -223,7 +215,6 @@ public class FoundPetReport extends javax.swing.JFrame {
         getContentPane().add(submitButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1628, 195, 246, 58));
 
         clearButton.setBackground(new java.awt.Color(240, 248, 240));
-        clearButton.setContentAreaFilled(true);
         clearButton.setFocusPainted(false);
         clearButton.setFont(new java.awt.Font("SansSerif", 1, 21)); // NOI18N
         clearButton.setForeground(new java.awt.Color(32, 83, 48));
@@ -479,36 +470,36 @@ public class FoundPetReport extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel speciesRow;
-    private javax.swing.JLabel speciesLabel;
-    private javax.swing.JComboBox<String> speciesInput;
-    private javax.swing.JPanel breedRow;
-    private javax.swing.JLabel breedLabel;
     private javax.swing.JTextField breedInput;
-    private javax.swing.JPanel colorRow;
-    private javax.swing.JLabel colorLabel;
-    private javax.swing.JTextField colorInput;
-    private javax.swing.JPanel locationRow;
-    private javax.swing.JLabel locationLabel;
-    private javax.swing.JTextField locationInput;
-    private javax.swing.JPanel dateRow;
-    private javax.swing.JLabel dateLabel;
-    private javax.swing.JTextField dateInput;
-    private javax.swing.JPanel finderNameRow;
-    private javax.swing.JLabel finderNameLabel;
-    private javax.swing.JTextField finderNameInput;
-    private javax.swing.JPanel finderPhoneRow;
-    private javax.swing.JLabel finderPhoneLabel;
-    private javax.swing.JTextField finderPhoneInput;
-    private javax.swing.JPanel finderEmailRow;
-    private javax.swing.JLabel finderEmailLabel;
-    private javax.swing.JTextField finderEmailInput;
-    private javax.swing.JPanel descriptionRow;
-    private javax.swing.JLabel descriptionLabel;
-    private javax.swing.JScrollPane descriptionScrollPane;
-    private javax.swing.JTextArea descriptionInput;
-    private javax.swing.JButton submitButton;
+    private javax.swing.JLabel breedLabel;
+    private javax.swing.JPanel breedRow;
     private javax.swing.JButton clearButton;
+    private javax.swing.JTextField colorInput;
+    private javax.swing.JLabel colorLabel;
+    private javax.swing.JPanel colorRow;
+    private javax.swing.JTextField dateInput;
+    private javax.swing.JLabel dateLabel;
+    private javax.swing.JPanel dateRow;
+    private javax.swing.JTextArea descriptionInput;
+    private javax.swing.JLabel descriptionLabel;
+    private javax.swing.JPanel descriptionRow;
+    private javax.swing.JScrollPane descriptionScrollPane;
+    private javax.swing.JTextField finderEmailInput;
+    private javax.swing.JLabel finderEmailLabel;
+    private javax.swing.JPanel finderEmailRow;
+    private javax.swing.JTextField finderNameInput;
+    private javax.swing.JLabel finderNameLabel;
+    private javax.swing.JPanel finderNameRow;
+    private javax.swing.JTextField finderPhoneInput;
+    private javax.swing.JLabel finderPhoneLabel;
+    private javax.swing.JPanel finderPhoneRow;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JTextField locationInput;
+    private javax.swing.JLabel locationLabel;
+    private javax.swing.JPanel locationRow;
+    private javax.swing.JComboBox speciesInput;
+    private javax.swing.JLabel speciesLabel;
+    private javax.swing.JPanel speciesRow;
+    private javax.swing.JButton submitButton;
     // End of variables declaration//GEN-END:variables
 }
