@@ -203,7 +203,7 @@ public class ReportManagementAndStatusHistory extends javax.swing.JFrame {
         reportTable.setColumnSelectionAllowed(false);
         reportTable.setDefaultRenderer(String.class, new ReportTextRenderer());
 
-        int[] preferredWidths = {89, 303, 185, 303, 215, 294};
+        int[] preferredWidths = {89, 273, 215, 303, 215, 294};
         for (int column = 0; column < preferredWidths.length; column++) {
             reportTable.getColumnModel().getColumn(column).setPreferredWidth(preferredWidths[column]);
         }

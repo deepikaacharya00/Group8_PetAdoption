@@ -13,19 +13,23 @@ import view.LostPetReport;
 public class LostPetReportController {
 
     private final LostPetReport reportView;
+    private final String accountEmail;
     private final LostPetReportDao reportDao = new LostPetReportDao();
 
-    public LostPetReportController(LostPetReport reportView) {
+    public LostPetReportController(LostPetReport reportView, String accountEmail) {
         if (reportView == null) {
             throw new IllegalArgumentException("LostPetReport view cannot be null.");
         }
         this.reportView = reportView;
+        this.accountEmail = accountEmail;
         reportView.addSubmitListener(event -> submitReport());
         reportView.addClearListener(event -> reportView.clearFields());
         reportView.addCancelListener(event -> closeWindow());
     }
 
-    /** Shows the report, creating a window for it when it is not already in one. */
+    /**
+     * Shows the report, creating a window for it when it is not already in one.
+     */
     public void open() {
         reportView.setVisible(true);
         Window window = SwingUtilities.getWindowAncestor(reportView);
@@ -56,9 +60,9 @@ public class LostPetReportController {
         }
 
         try {
-            if (reportDao.save(createReport())) {
+            if (reportDao.save(createReport(), accountEmail)) {
                 JOptionPane.showMessageDialog(reportView,
-                        "Lost pet report saved successfully.", "Report submitted",
+                        "Report saved. An admin will review it.", "Report submitted",
                         JOptionPane.INFORMATION_MESSAGE);
                 reportView.clearFields();
             } else {

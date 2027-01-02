@@ -10,6 +10,7 @@ import java.time.LocalDate;
  *
  * @author Kevin Rai
  */
-public record FoundPet(String pet, String color, String location, LocalDate foundOn, String description) {
+public record FoundPet(String type, String pet, String color, String location,
+        LocalDate foundOn, String description) {
 
 }

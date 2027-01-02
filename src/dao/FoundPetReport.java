@@ -92,6 +92,7 @@ public class FoundPetReport {
             try (PreparedStatement statement = connection.prepareStatement(sql); ResultSet result = statement.executeQuery()) {
                 while (result.next()) {
                     pets.add(new FoundPet(
+                            "Found",
                             result.getString("pet"),
                             result.getString("color"),
                             result.getString("found_location"),

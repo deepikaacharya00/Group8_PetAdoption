@@ -34,8 +34,8 @@ public class LostPetReport extends javax.swing.JPanel {
     }
 
     public static void main(String[] args) {
-        java.awt.EventQueue.invokeLater(() ->
-                new controller.LostPetReportController(new LostPetReport()).open());
+        java.awt.EventQueue.invokeLater(()
+                -> new controller.LostPetReportController(new LostPetReport(), "test@example.com").open());
     }
 
     // Put editable controls inside the existing rows to keep the NetBeans layout intact.

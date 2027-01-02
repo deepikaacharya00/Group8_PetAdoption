@@ -5,13 +5,14 @@
 package controller;
 
 import java.sql.SQLException;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import javax.swing.JOptionPane;
 import model.ReportSummary;
-import view.ReportManagementAndStatusHistory.ReportRow;
-import java.time.format.DateTimeFormatter;
 import model.StatusChange;
+import view.ReportManagementAndStatusHistory.ReportRow;
 
 /**
  *
@@ -20,11 +21,17 @@ import model.StatusChange;
 /**
  * Shows the reports to an admin, who can approve or reject them.
  */
+/**
+ * Shows the reports to an admin, who can approve or reject them.
+ *
+ * @author Kevin Rai
+ */
 public final class ReportManagementAndStatusHistory {
 
     private final view.ReportManagementAndStatusHistory reportView;
     private final String adminEmail;
     private final dao.FoundPetReport foundReportDao = new dao.FoundPetReport();
+    private final dao.LostPetReportDao lostReportDao = new dao.LostPetReportDao();
     private final dao.ReportHistory historyDao = new dao.ReportHistory();
 
     public ReportManagementAndStatusHistory(
@@ -60,7 +67,13 @@ public final class ReportManagementAndStatusHistory {
         }
         try {
             long reportId = Long.parseLong(report.getId());
-            if (foundReportDao.changeStatus(reportId, newStatus, adminEmail)) {
+            boolean changed;
+            if (report.getReportType().equals("Lost")) {
+                changed = lostReportDao.changeStatus(reportId, newStatus, adminEmail);
+            } else {
+                changed = foundReportDao.changeStatus(reportId, newStatus, adminEmail);
+            }
+            if (changed) {
                 loadReports();
                 JOptionPane.showMessageDialog(reportView, "Report " + reportId + " is now " + newStatus + ".");
             } else {
@@ -101,8 +114,12 @@ public final class ReportManagementAndStatusHistory {
 
     private void loadReports() {
         try {
+            List<ReportSummary> reports = new ArrayList<>(foundReportDao.findAll());
+            reports.addAll(lostReportDao.findAll());
+            reports.sort(Comparator.comparing(ReportSummary::submittedOn).reversed());
+
             List<ReportRow> rows = new ArrayList<>();
-            for (ReportSummary report : foundReportDao.findAll()) {
+            for (ReportSummary report : reports) {
                 rows.add(new ReportRow(
                         String.valueOf(report.id()),
                         report.petDetail(),

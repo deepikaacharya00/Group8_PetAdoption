@@ -30,7 +30,7 @@ public class FoundPets extends javax.swing.JFrame {
     }
 
     private void configureUi() {
-        String[] columns = {"Pet", "Color", "Found at", "Found on", "Description"};
+        String[] columns = {"Type", "Pet", "Color", "Location", "Date", "Description"};
         discoverPetsButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         petsTable.setModel(new DefaultTableModel(columns, 0) {
             @Override
@@ -43,10 +43,14 @@ public class FoundPets extends javax.swing.JFrame {
         petsTable.setRowHeight(50);
         PageStyle.table(petsTable);
         PageStyle.mainButton(reportButton);
+        PageStyle.outlineButton(lostButton);
+        getContentPane().add(lostButton,
+                new org.netbeans.lib.awtextra.AbsoluteConstraints(1254, 160, 300, 60), 0);
         headingLabel.setFont(new Font("Serif", Font.PLAIN, 40));
         subtitleLabel.setFont(new Font("Serif", Font.PLAIN, 24));
-        setTitle("PawConnect - Found Pets");
-        int[] widths = {220, 180, 260, 160, 550};
+        setTitle("PawConnect - Lost & Found Pets");
+        headingLabel.setText("Lost & Found Pets");
+        int[] widths = {100, 200, 170, 240, 150, 510};
         for (int column = 0; column < widths.length; column++) {
             petsTable.getColumnModel().getColumn(column).setPreferredWidth(widths[column]);
         }
@@ -63,13 +67,18 @@ public class FoundPets extends javax.swing.JFrame {
         DefaultTableModel model = (DefaultTableModel) petsTable.getModel();
         model.setRowCount(0);
         for (FoundPet pet : pets) {
-            model.addRow(new Object[]{pet.pet(), pet.color(), pet.location(),
+            model.addRow(new Object[]{pet.type(), pet.pet(), pet.color(), pet.location(),
                 pet.foundOn().format(format), pet.description()});
         }
     }
 
     public void addDiscoverPetsListener(ActionListener listener) {
         discoverPetsButton.addActionListener(listener);
+    }
+    private final javax.swing.JButton lostButton = new javax.swing.JButton("Report a lost pet");
+
+    public void addLostListener(ActionListener listener) {
+        lostButton.addActionListener(listener);
     }
 
     public void addReportListener(ActionListener listener) {
