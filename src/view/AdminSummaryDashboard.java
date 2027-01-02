@@ -217,7 +217,7 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
         jTable1.getTableHeader().setBorder(BorderFactory.createEmptyBorder());
 
         TableColumnModel columns = jTable1.getColumnModel();
-        int[] widths = {230, 260, 240, 404};
+        int[] widths = {330, 260, 240, 304};
         for (int column = 0; column < widths.length; column++) {
             columns.getColumn(column).setPreferredWidth(widths[column]);
             columns.getColumn(column).setCellRenderer(new OverviewCellRenderer());
