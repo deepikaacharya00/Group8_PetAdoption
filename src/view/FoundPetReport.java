@@ -26,7 +26,7 @@ import javax.swing.plaf.basic.BasicComboBoxUI;
  * @author Kevin
  */
 public class FoundPetReport extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FoundPetReport.class.getName());
 
     private static final Color PAGE_BACKGROUND = new Color(240, 248, 240);
@@ -235,7 +235,10 @@ public class FoundPetReport extends javax.swing.JFrame {
         setBounds(0, 0, 1920, 1080);
     }// </editor-fold>//GEN-END:initComponents
 
-    /** Sizes the window around the 1920 x 1080 artwork so its edges are not cut off. */
+    /**
+     * Sizes the window around the 1920 x 1080 artwork so its edges are not cut
+     * off.
+     */
     private void showFullArtwork() {
         setPreferredSize(null);
         getContentPane().setPreferredSize(new java.awt.Dimension(1920, 1080));
@@ -285,6 +288,8 @@ public class FoundPetReport extends javax.swing.JFrame {
 
         styleSubmitButton();
         styleClearButton();
+        addHeadingAndMenu();
+        setTitle("PawConnect - Report a Found Pet");
         getRootPane().setDefaultButton(submitButton);
         getContentPane().revalidate();
         getContentPane().repaint();
@@ -357,8 +362,11 @@ public class FoundPetReport extends javax.swing.JFrame {
         clearButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
     }
 
-    /** Draws the Species dropdown without the default L&F background/border. */
+    /**
+     * Draws the Species dropdown without the default L&F background/border.
+     */
     private static final class FlatComboBoxUI extends BasicComboBoxUI {
+
         @Override
         public void paintCurrentValueBackground(java.awt.Graphics graphics,
                 java.awt.Rectangle bounds, boolean hasFocus) {
@@ -390,7 +398,27 @@ public class FoundPetReport extends javax.swing.JFrame {
             return arrow;
         }
     }
-    
+
+    private final javax.swing.JButton foundPetsButton = new javax.swing.JButton();
+
+    private void addHeadingAndMenu() {
+        javax.swing.JLabel heading = new javax.swing.JLabel("Report a Found Pet");
+        heading.setFont(new Font("Serif", Font.PLAIN, 40));
+        getContentPane().add(heading,
+                new org.netbeans.lib.awtextra.AbsoluteConstraints(504, 132, 700, 55), 0);
+
+        foundPetsButton.setBorderPainted(false);
+        foundPetsButton.setContentAreaFilled(false);
+        foundPetsButton.setFocusPainted(false);
+        foundPetsButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        getContentPane().add(foundPetsButton,
+                new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 682, 245, 52), 0);
+    }
+
+    public void addFoundPetsListener(ActionListener listener) {
+        foundPetsButton.addActionListener(listener);
+    }
+
     public void addDiscoverPetsListener(ActionListener listener) {
         discoverPetsButton.addActionListener(listener);
     }
@@ -475,8 +503,8 @@ public class FoundPetReport extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form with its controller attached. */
-        java.awt.EventQueue.invokeLater(() ->
-                new controller.FoundPetReport(new FoundPetReport(), "test@example.com").open());
+        java.awt.EventQueue.invokeLater(()
+                -> new controller.FoundPetReport(new FoundPetReport(), "test@example.com").open());
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

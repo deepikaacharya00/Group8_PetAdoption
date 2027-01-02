@@ -181,6 +181,9 @@ public class ReportManagementAndStatusHistory extends javax.swing.JFrame {
         animalListingsTextLabel.setBackground(TABLE_BACKGROUND);
         animalListingsTextLabel.setForeground(TABLE_FOREGROUND);
         setupReportTable();
+        PageStyle.mainButton(approveButton);
+        PageStyle.outlineButton(rejectButton);
+        setTitle("PawConnect - Reports");
     }
 
     private void setupReportTable() {

@@ -13,7 +13,6 @@ import model.UserRole;
  *
  * @author Kevin Rai
  */
-
 /**
  * Lets an admin see every account and change its role.
  */
@@ -27,6 +26,7 @@ public final class RoleBasedAccess {
         this.roleView = roleView;
         this.adminEmail = adminEmail;
         roleView.addDashboardListener(event -> openDashboard());
+        roleView.addReportsListener(event -> openReports());
         roleView.addMakeAdminListener(event -> changeRole(UserRole.ADMIN));
         roleView.addMakeAdopterListener(event -> changeRole(UserRole.ADOPTER));
     }
@@ -36,12 +36,18 @@ public final class RoleBasedAccess {
         roleView.setLocationRelativeTo(null);
         roleView.setVisible(true);
     }
-    
+
     private void openDashboard() {
         new controller.AdminSummaryDashboard(new view.AdminSummaryDashboard(), adminEmail).open();
         roleView.dispose();
     }
-        
+
+    private void openReports() {
+        new controller.ReportManagementAndStatusHistory(
+                new view.ReportManagementAndStatusHistory(), adminEmail).open();
+        roleView.dispose();
+    }
+
     private void loadAccounts() {
         try {
             roleView.setAccounts(userDao.findAccounts());

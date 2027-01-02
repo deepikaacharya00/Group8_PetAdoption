@@ -4,7 +4,6 @@
  */
 package view;
 
-import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -42,8 +41,11 @@ public class FoundPets extends javax.swing.JFrame {
         petsTable.setFont(new Font("SansSerif", Font.PLAIN, 20));
         petsTable.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 20));
         petsTable.setRowHeight(50);
-        petsTable.setBackground(new Color(240, 248, 240));
-        petsTable.setFillsViewportHeight(true);
+        PageStyle.table(petsTable);
+        PageStyle.mainButton(reportButton);
+        headingLabel.setFont(new Font("Serif", Font.PLAIN, 40));
+        subtitleLabel.setFont(new Font("Serif", Font.PLAIN, 24));
+        setTitle("PawConnect - Found Pets");
         int[] widths = {220, 180, 260, 160, 550};
         for (int column = 0; column < widths.length; column++) {
             petsTable.getColumnModel().getColumn(column).setPreferredWidth(widths[column]);

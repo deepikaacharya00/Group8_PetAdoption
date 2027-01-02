@@ -25,11 +25,17 @@ public class FoundPetReport {
         reportView.addSubmitListener(event -> submit());
         reportView.addClearListener(event -> reportView.clearFields());
         reportView.addDiscoverPetsListener(event -> openBrowsePets());
+        reportView.addFoundPetsListener(event -> openFoundPets());
     }
 
     public void open() {
         reportView.setLocationRelativeTo(null);
         reportView.setVisible(true);
+    }
+
+    private void openFoundPets() {
+        new controller.FoundPets(new view.FoundPets(), accountEmail).open();
+        reportView.dispose();
     }
 
     private void openBrowsePets() {
@@ -66,7 +72,7 @@ public class FoundPetReport {
         try {
             if (reportDao.save(report, accountEmail)) {
                 JOptionPane.showMessageDialog(reportView,
-                        "Found pet report saved successfully.", "Report submitted",
+                        "Report saved. Others can see it once an admin approves it.", "Report submitted",
                         JOptionPane.INFORMATION_MESSAGE);
                 reportView.clearFields();
             } else {

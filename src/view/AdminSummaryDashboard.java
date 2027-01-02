@@ -174,6 +174,7 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
         styleInvisibleButton(Logout);
 
         configureOverviewTable();
+        setTitle("PawConnect - Admin Dashboard");
 
         // Keep the complete 1920 x 1080 Figma frame visible inside the window decorations.
         setPreferredSize(null);

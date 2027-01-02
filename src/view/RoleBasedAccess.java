@@ -144,6 +144,10 @@ public class RoleBasedAccess extends javax.swing.JFrame {
         usersTable.setFont(new Font("SansSerif", Font.PLAIN, 20));
         usersTable.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 20));
         usersTable.setRowHeight(45);
+        PageStyle.table(usersTable);
+        PageStyle.mainButton(makeAdminButton);
+        PageStyle.outlineButton(makeAdopterButton);
+        setTitle("PawConnect - User Management");
         usersTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     }
 
@@ -169,8 +173,13 @@ public class RoleBasedAccess extends javax.swing.JFrame {
         return (String) usersTable.getModel().getValueAt(row, 1);
     }
 
-        public void addDashboardListener(ActionListener listener) {
+    public void addDashboardListener(ActionListener listener) {
         navDashboard.addActionListener(listener);
+    }
+
+    public void addReportsListener(ActionListener listener) {
+        navReports.addActionListener(listener);
+        navLostFound.addActionListener(listener);
     }
 
     public void addMakeAdminListener(ActionListener listener) {
@@ -203,7 +212,7 @@ public class RoleBasedAccess extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-                java.awt.EventQueue.invokeLater(() -> {
+        java.awt.EventQueue.invokeLater(() -> {
             RoleBasedAccess page = new RoleBasedAccess();
             page.setAccounts(List.of(
                     new UserAccount("Test Admin", "admin@example.com", UserRole.ADMIN),
