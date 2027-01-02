@@ -175,6 +175,8 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
 
         configureOverviewTable();
         setTitle("PawConnect - Admin Dashboard");
+        getContentPane().add(reportChart,
+                new org.netbeans.lib.awtextra.AbsoluteConstraints(455, 812, 530, 146), 0);
 
         // Keep the complete 1920 x 1080 Figma frame visible inside the window decorations.
         setPreferredSize(null);
@@ -253,10 +255,20 @@ public class AdminSummaryDashboard extends javax.swing.JFrame {
     /**
      * Shows the numbers that come from MySQL.
      */
-    public void setSummary(int activeReports, int pendingReports, int adopters) {
+    public void setSummary(int totalReports, int pendingReports, int thisMonth,
+            int activeReports, int adopters) {
+        availableAnimalsLabel.setText(String.valueOf(totalReports));
+        pendingApplicationsLabel.setText(String.valueOf(pendingReports));
+        adoptionsLabel.setText(String.valueOf(thisMonth));
         activeReportsLabel.setText(String.valueOf(activeReports));
         pendingReportsLabel.setText(String.valueOf(pendingReports));
         adoptersLabel.setText(String.valueOf(adopters));
+    }
+
+    private final ReportChart reportChart = new ReportChart();
+
+    public void setChart(int[] found, int[] lost) {
+        reportChart.setCounts(found, lost);
     }
 
     public void addDashboardListener(java.awt.event.ActionListener listener) {
